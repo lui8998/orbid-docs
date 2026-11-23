@@ -302,3 +302,21 @@ footer a,
 [data-component-part="card-title"] {
   margin-top: 0.75rem !important;
 }
+
+/* Wrap Mintlify production GitHub feedback bar cleanly on narrow German mobile viewports */
+div:has(> a[href*="github.com"]) {
+  flex-wrap: wrap;
+}
+
+/* Animated WebP with prefers-reduced-motion static PNG fallback (Mintlify wraps <img> in <span class="contents">, breaking HTML <picture>) */
+.orbid-motion-static {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbid-motion-anim {
+    display: none !important;
+  }
+  .orbid-motion-static {
+    display: block !important;
+  }
+}

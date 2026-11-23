@@ -7,8 +7,29 @@ import { pages } from "./screenshots.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const LANGS = { en: "", de: "de/", "zh-TW": "zh-TW/", "zh-CN": "zh-CN/" };
+const MAX_WEBP_BYTES = 1_500_000; // strict 1.5 MB ceiling for animated WebP loops
 const errors = [];
 const err = (f, msg) => errors.push(`${path.relative(ROOT, f)}: ${msg}`);
+
+function validateAnimatedWebp(filePath) {
+  const buf = fs.readFileSync(filePath);
+  if (buf.length > MAX_WEBP_BYTES) return `exceeds 1.5 MB (${(buf.length / 1e6).toFixed(2)} MB)`;
+  if (buf.length < 16 || buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WEBP") {
+    return "invalid RIFF/WEBP header";
+  }
+  let hasAnim = false;
+  let anmfCount = 0;
+  let off = 12;
+  while (off + 8 <= buf.length) {
+    const fourcc = buf.toString("ascii", off, off + 4);
+    const size = buf.readUInt32LE(off + 4);
+    if (fourcc === "ANIM") hasAnim = true;
+    if (fourcc === "ANMF") anmfCount++;
+    off += 8 + size + (size % 2);
+  }
+  if (!hasAnim || anmfCount < 2) return `not a multi-frame animated WebP (ANIM=${hasAnim}, ANMF=${anmfCount})`;
+  return null;
+}
 
 // Words a non-technical client or lawyer should not meet (outside screenshot comments).
 const JARGON = {
@@ -68,21 +89,47 @@ for (const [lang, pre] of Object.entries(LANGS)) {
       if (p && !exists(p)) err(f, `broken link ${href}`);
       if (pre && p && !p.startsWith(pre.replace(/\/$/, ""))) err(f, `link leaves language: ${href}`);
     }
-    for (const m of raw.matchAll(/<Frame(?:\s+caption="([^"]*)")?>\s*\n\s*<img\s+src="(\/images\/[^"]+)"\s+alt="([^"]*)"(?:\s+width="(\d+)"\s+height="(\d+)")?\s*\/>/g)) {
-      const [, caption = "", src, alt, w, h] = m;
-      if (!fs.existsSync(path.join(ROOT, src.replace(/^\//, "")))) err(f, `missing screenshot ${src}`);
-      if (!alt || alt.length < (cjk ? 15 : 25)) err(f, `alt too short on ${src}`);
-      if (/\.png\b/i.test(alt)) err(f, `raw png filename in alt on ${src}`);
-      if (!/Orbid/i.test(alt)) err(f, `missing "Orbid" entity in alt on ${src}`);
-      if (!caption.trim()) err(f, `missing <Frame caption> on ${src}`);
-      if (caption.trim() === alt.trim()) err(f, `caption duplicates alt on ${src}`);
-      if (!w || !h) err(f, `missing explicit width/height on ${src}`);
+    for (const fmMatch of raw.matchAll(/<Frame(?:\s+caption="([^"]*)")?>([\s\S]*?)<\/Frame>/g)) {
+      const [, caption = "", inner] = fmMatch;
+      const imgs = [...inner.matchAll(/<img\s+([^>]*?)\/>/g)].map((im) => {
+        const attrs = im[1];
+        const attr = (k) => (attrs.match(new RegExp(`\\b${k}="([^"]*)"`)) || [])[1] || "";
+        return { src: attr("src"), alt: attr("alt"), width: attr("width"), height: attr("height") };
+      });
+      if (imgs.length === 0) { err(f, `<Frame> has no <img>`); continue; }
+      if (imgs.length !== 1 && imgs.length !== 2) { err(f, `<Frame> has unexpected ${imgs.length} <img> tags`); continue; }
+      if (imgs.length === 2) {
+        if (!inner.includes('className="orbid-motion-anim"') || !inner.includes('className="orbid-motion-static"')) {
+          err(f, `dual-image <Frame> missing orbid-motion-anim / orbid-motion-static wrappers`);
+        }
+        const [animImg, staticImg] = imgs;
+        if (!animImg.src.endsWith(".webp") || !staticImg.src.endsWith(".png")) {
+          err(f, `animated <Frame> must pair .webp with .png fallback (${animImg.src} / ${staticImg.src})`);
+        } else if (animImg.src.replace(/\.webp$/, "") !== staticImg.src.replace(/\.png$/, "")) {
+          err(f, `animated <Frame> .webp/.png base path mismatch (${animImg.src} vs ${staticImg.src})`);
+        }
+      }
+      for (const { src, alt, width, height } of imgs) {
+        if (!src.startsWith("/images/")) { err(f, `invalid img src "${src}"`); continue; }
+        const abs = path.join(ROOT, src.replace(/^\//, ""));
+        if (!fs.existsSync(abs)) err(f, `missing screenshot ${src}`);
+        else if (src.endsWith(".webp")) {
+          const wErr = validateAnimatedWebp(abs);
+          if (wErr) err(f, `invalid animated WebP ${src}: ${wErr}`);
+        }
+        if (!alt || alt.length < (cjk ? 15 : 25)) err(f, `alt too short on ${src}`);
+        if (/\.(png|webp)\b/i.test(alt)) err(f, `raw image filename in alt on ${src}`);
+        if (!/Orbid/i.test(alt)) err(f, `missing "Orbid" entity in alt on ${src}`);
+        if (!caption.trim()) err(f, `missing <Frame caption> on ${src}`);
+        if (caption.trim() === alt.trim()) err(f, `caption duplicates alt on ${src}`);
+        if (!width || !height) err(f, `missing explicit width/height on ${src}`);
+      }
     }
     if (/<h1[\s>]/i.test(body)) {
       err(f, `duplicate <h1> in MDX body (Mintlify renders frontmatter title as <h1>)`);
     }
     // balanced common components
-    for (const c of ["Steps", "Step", "CardGroup", "Columns", "AccordionGroup", "Accordion", "Tabs", "Tab", "Frame", "Note", "Tip", "Warning", "Info"]) {
+    for (const c of ["Steps", "Step", "CardGroup", "Columns", "AccordionGroup", "Accordion", "Tabs", "Tab", "Frame", "Note", "Tip", "Warning", "Info", "div"]) {
       const open = (raw.match(new RegExp(`<${c}[\\s>]`, "g")) || []).length;
       const close = (raw.match(new RegExp(`</${c}>`, "g")) || []).length;
       if (open !== close) err(f, `<${c}> open ${open} / close ${close}`);
@@ -102,9 +149,34 @@ for (const [lang, pre] of Object.entries(LANGS)) {
   }
 }
 
+// Audit all on-disk animated .webp assets under images/screenshots/{en,de,zh-TW,zh-CN}/
+let webpCount = 0;
+const webpById = new Map();
+for (const lang of Object.keys(LANGS)) {
+  const dir = path.join(ROOT, "images/screenshots", lang);
+  if (!fs.existsSync(dir)) continue;
+  for (const name of fs.readdirSync(dir).sort()) {
+    if (!name.endsWith(".webp")) continue;
+    webpCount++;
+    const abs = path.join(dir, name);
+    const id = name.replace(/\.webp$/, "");
+    if (!webpById.has(id)) webpById.set(id, new Set());
+    webpById.get(id).add(lang);
+    if (!fs.existsSync(abs.replace(/\.webp$/, ".png"))) {
+      err(abs, "missing companion static .png fallback");
+    }
+    const wErr = validateAnimatedWebp(abs);
+    if (wErr) err(abs, wErr);
+  }
+}
+for (const [id, langs] of webpById.entries()) {
+  const missing = Object.keys(LANGS).filter((l) => !langs.has(l));
+  if (missing.length) errors.push(`images/screenshots/*/${id}.webp: missing locales ${missing.join(", ")}`);
+}
+
 if (errors.length) {
   console.log(errors.join("\n"));
   console.log(`\n✗ ${errors.length} problem(s)`);
   process.exit(1);
 }
-console.log(`✓ docs gates passed (${enPages.length} pages × ${Object.keys(LANGS).length} languages)`);
+console.log(`✓ docs gates passed (${enPages.length} pages × ${Object.keys(LANGS).length} languages, ${webpCount} animated WebP verified)`);

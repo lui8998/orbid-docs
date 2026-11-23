@@ -275,6 +275,8 @@ function slots(file) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname;
 const mode = isMain ? process.argv[2] || "guide" : null;
 const have = (lang, id) => fs.existsSync(path.join(ROOT, "images/screenshots", lang, id + ".png"));
+const haveWebp = (lang, id) => fs.existsSync(path.join(ROOT, "images/screenshots", lang, id + ".webp"));
+const haveAllWebp = (id) => Object.keys(LANGS).every((l) => haveWebp(l, id));
 
 if (mode === "guide") {
   const enAll = pages("").flatMap((f) => slots(f).map((s) => ({ ...s, page: path.relative(ROOT, f) })));
@@ -296,18 +298,20 @@ if (mode === "guide") {
     if (!reusedOn.has(r.id)) reusedOn.set(r.id, []);
     reusedOn.get(r.id).push(r.page);
   }
+  const animatedCount = canonical.filter((s) => haveAllWebp(s.id)).length;
   let md = `# Screenshot guide (generated — do not edit by hand)
 
-Regenerate with \`node scripts/screenshots.mjs guide\`. ${canonical.length} canonical slots (+${reuses.length} cross-page reuses).
+Regenerate with \`node scripts/screenshots.mjs guide\`. ${canonical.length} canonical slots (${animatedCount} animated WebP), +${reuses.length} cross-page reuses.
 
 ## How to shoot
 
 1. Use the unified, desensitized mock accounts below (one client, one lawyer, one firm admin). Never use real people, live domains, real IDs, or host IP addresses.
 2. Browser window 1440×900, \`deviceScaleFactor: 2\`, zoom 100%, light mode, pinned clock \`2026-11-18T10:30:00Z\`. Crop only if needed without hiding required controls.
 3. Shoot every slot four times with the app language set to English, Deutsch, 繁體中文 and 简体中文 (plus Français for \`orbid_website\` shared slots). Save help-center shots as \`images/screenshots/<lang>/<id>.png\` (\`lang\` = \`en\`, \`de\`, \`zh-TW\`, \`zh-CN\`).
-4. **Restrained mock indicator**: Render one subtle corner pill per screenshot (\`Sample data\` / \`Beispieldaten\` / \`範例資料\` / \`示例数据\` / \`Données d’exemple\`) with zero CTA occlusion and zero middle-dot separators (\`·\`/\`•\`). Do not append \`(Demo)\` / \`(示範)\` / \`(示例)\` inside names, titles, quote lines, or review findings.
-5. **Watermark & network safety**: Intercept external IP probes (including \`**/cdn-cgi/trace*\`, \`ipify\`, and \`viewer-ip\`) to return RFC 5737 TEST-NET-1 \`192.0.2.1\` with fixed email and timestamp; assert zero real host IPs in DOM before saving.
-6. Run \`node scripts/screenshots.mjs apply\`, \`node scripts/screenshots.mjs guide\`, and \`npm run test:docs\`, then review changed pages in \`npx mint dev\`.
+4. **Optional animated WebP loops**: Save interactive workflow loops at \`1280×800\` (\`< 1.5 MB\`, multi-frame animated WebP) as \`images/screenshots/<lang>/<id>.webp\` alongside the static \`.png\` (never delete the \`.png\`). When all four languages have \`<id>.webp\`, \`node scripts/screenshots.mjs apply\` automatically upgrades the slot to the CSS \`prefers-reduced-motion\` swap (\`orbid-motion-anim\` / \`orbid-motion-static\`) with native Mintlify lightbox support.
+5. **Restrained mock indicator**: Render one subtle corner pill per screenshot (\`Sample data\` / \`Beispieldaten\` / \`範例資料\` / \`示例数据\` / \`Données d’exemple\`) with zero CTA occlusion and zero middle-dot separators (\`·\`/\`•\`). Do not append \`(Demo)\` / \`(示範)\` / \`(示例)\` inside names, titles, quote lines, or review findings.
+6. **Watermark & network safety**: Intercept external IP probes (including \`**/cdn-cgi/trace*\`, \`ipify\`, and \`viewer-ip\`) to return RFC 5737 TEST-NET-1 \`192.0.2.1\` with fixed email and timestamp; assert zero real host IPs in DOM before saving.
+7. Run \`node scripts/screenshots.mjs apply\`, \`node scripts/screenshots.mjs guide\`, and \`npm run test:docs\`, then review changed pages in \`npx mint dev\`.
 
 ## Unified 5-locale mock dataset
 
@@ -337,13 +341,18 @@ All email addresses use RFC 2606 reserved domains (\`example.com\` for client ac
 
 ## Slots
 
-| # | id | page — section | role | app URL | what to show | reused on | en | de | zh-TW | zh-CN |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| # | id | page — section | role | app URL | what to show | reused on | en | de | zh-TW | zh-CN | anim |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 `;
   canonical.forEach((s, i) => {
     const c = (l) => (have(l, s.id) ? "✅" : "⬜");
+    const anim = haveAllWebp(s.id)
+      ? "🎞️"
+      : Object.keys(LANGS).some((l) => haveWebp(l, s.id))
+        ? "⏳"
+        : "—";
     const reused = reusedOn.has(s.id) ? reusedOn.get(s.id).join(", ") : "—";
-    md += `| ${i + 1} | \`${s.id}\` | ${s.page} — ${s.section} | ${s.role} | \`${s.url}\` | ${s.what.replace(/\|/g, "/")} | ${reused} | ${c("en")} | ${c("de")} | ${c("zh-TW")} | ${c("zh-CN")} |\n`;
+    md += `| ${i + 1} | \`${s.id}\` | ${s.page} — ${s.section} | ${s.role} | \`${s.url}\` | ${s.what.replace(/\|/g, "/")} | ${reused} | ${c("en")} | ${c("de")} | ${c("zh-TW")} | ${c("zh-CN")} | ${anim} |\n`;
   });
   const miss = [];
   const byPage = new Map();
@@ -370,12 +379,13 @@ All email addresses use RFC 2606 reserved domains (\`example.com\` for client ac
   if (miss.length) md += `\n## Slots missing in translations\n\n${miss.map((m) => "- " + m).join("\n")}\n`;
   fs.mkdirSync(path.join(ROOT, "docs/screenshots"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "docs/screenshots/GUIDE.md"), md);
-  console.log(`GUIDE.md: ${canonical.length} canonical slots, ${reuses.length} reuses, ${miss.length} missing in translations`);
+  console.log(`GUIDE.md: ${canonical.length} canonical slots (${animatedCount} animated), ${reuses.length} reuses, ${miss.length} missing in translations`);
 }
 
 if (mode === "apply") {
   let inserted = 0;
   let updated = 0;
+  let animated = 0;
   for (const [lang, pre] of Object.entries(LANGS)) {
     for (const f of pages(pre)) {
       const lines = fs.readFileSync(f, "utf8").split("\n");
@@ -386,35 +396,59 @@ if (mode === "apply") {
         const id = m[1];
         const img = `/images/screenshots/${lang}/${id}.png`;
         if (!have(lang, id)) continue;
+        const useWebp = haveAllWebp(id);
+        const webp = `/images/screenshots/${lang}/${id}.webp`;
         const rawAlt = m[2].replace(/"/g, "'");
         const prefix = /Orbid/i.test(rawAlt) ? "" : (lang.startsWith("zh") ? "Orbid AI " : "Orbid AI: ");
         const alt = `${prefix}${rawAlt}`;
         const caption = (CAPTIONS[id] && CAPTIONS[id][lang] ? CAPTIONS[id][lang] : "").replace(/"/g, "'");
         const indent = lines[i].match(/^(\s*)/)[1];
         const expectedOpen = caption ? `${indent}<Frame caption="${caption}">` : `${indent}<Frame>`;
-        const expectedImgLine = `${indent}  <img src="${img}" alt="${alt}" width="1440" height="900" />`;
         const expectedClose = `${indent}</Frame>`;
+        const expectedBlock = useWebp
+          ? [
+              expectedOpen,
+              `${indent}  <div className="orbid-motion-anim">`,
+              `${indent}    <img src="${webp}" alt="${alt}" width="1280" height="800" loading="lazy" />`,
+              `${indent}  </div>`,
+              `${indent}  <div className="orbid-motion-static">`,
+              `${indent}    <img src="${img}" alt="${alt}" width="1440" height="900" loading="lazy" />`,
+              `${indent}  </div>`,
+              expectedClose,
+            ]
+          : [
+              expectedOpen,
+              `${indent}  <img src="${img}" alt="${alt}" width="1440" height="900" />`,
+              expectedClose,
+            ];
+        if (useWebp) animated++;
         const nextOpen = (lines[i + 1] || "").trim();
-        if (
-          (nextOpen === "<Frame>" || /^<Frame\s+caption="[^"]*">$/.test(nextOpen)) &&
-          (lines[i + 2] || "").includes(`src="${img}"`) &&
-          (lines[i + 3] || "").trim() === "</Frame>"
-        ) {
-          if (lines[i + 1] !== expectedOpen || lines[i + 2] !== expectedImgLine || lines[i + 3] !== expectedClose) {
-            lines[i + 1] = expectedOpen;
-            lines[i + 2] = expectedImgLine;
-            lines[i + 3] = expectedClose;
-            changed = true;
-            updated++;
+        if (nextOpen === "<Frame>" || /^<Frame\s+caption="[^"]*">$/.test(nextOpen)) {
+          let closeIdx = -1;
+          for (let j = i + 2; j <= Math.min(lines.length - 1, i + 12); j++) {
+            if (lines[j].trim() === "</Frame>") {
+              closeIdx = j;
+              break;
+            }
           }
-          continue;
+          if (closeIdx !== -1) {
+            const existingBlock = lines.slice(i + 1, closeIdx + 1);
+            if (existingBlock.join("\n").includes(`src="${img}"`)) {
+              if (existingBlock.join("\n") !== expectedBlock.join("\n")) {
+                lines.splice(i + 1, existingBlock.length, ...expectedBlock);
+                changed = true;
+                updated++;
+              }
+              continue;
+            }
+          }
         }
-        lines.splice(i + 1, 0, `${expectedOpen}\n${expectedImgLine}\n${expectedClose}`);
+        lines.splice(i + 1, 0, ...expectedBlock);
         changed = true;
         inserted++;
       }
       if (changed) fs.writeFileSync(f, lines.join("\n"));
     }
   }
-  console.log(`inserted ${inserted}, updated ${updated} screenshots`);
+  console.log(`inserted ${inserted}, updated ${updated} screenshots (${animated} animated placements)`);
 }
