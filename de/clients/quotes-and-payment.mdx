@@ -1,32 +1,35 @@
 ---
 icon: "credit-card"
 title: "Angebot prüfen und bezahlen"
-description: "So prüfen Sie Ihr Orbid-Angebot mit Preis, Währung und Ablaufdatum und bezahlen, damit Ihre Kanzlei mit der Arbeit beginnen kann."
+description: "So prüfen Sie Ihr Orbid-AI-Angebot mit Preis, Währung und Ablaufdatum und bezahlen, damit Ihre Kanzlei mit der Arbeit beginnen kann."
 sidebarTitle: "Angebot und Zahlung"
 keywords: ["Angebot", "Zahlung", "bestätigen und bezahlen", "Orbid", "Honorar"]
 ---
 
-Nimmt die Kanzlei Ihr Mandat an, sendet sie Ihnen einen Festpreis. Prüfen Sie ihn und wählen Sie **Bestätigen & bezahlen**. Der Anwalt beginnt mit der Arbeit, sobald Sie bezahlt haben.
+Nimmt die Kanzlei Ihr Mandat an, sendet sie Ihnen einen Festpreis. Prüfen Sie die **Angebotsdetails**, wählen Sie **Angebot prüfen** und bezahlen Sie. Der Anwalt beginnt mit der Arbeit, sobald der Zahlungseingang bestätigt wurde.
 
 ## Bevor Sie beginnen
 
-- Warten Sie, bis Ihr Mandat ein Angebot zeigt. Sie sehen dann „Die Kanzlei hat einen Festpreis genannt. Bestätigen und bezahlen Sie, damit die Arbeit beginnt.“
+- Warten Sie, bis Ihr Mandat ein Angebot zeigt. Sie sehen dann „Ihre Kanzlei hat einen Festpreis angeboten. Prüfen Sie das Angebot und die Zahlungsmöglichkeiten.“
 - Beschränkt Ihr Unternehmen, wer bezahlen darf, prüfen Sie, ob Ihr Konto dazu berechtigt ist. Fragen Sie sonst die Verwaltung Ihres Unternehmens. Freigeber und Mitglieder der Finanzen können bezahlen.
 
 ## Was sollte ich prüfen?
 
-Eine Angebotskarte zeigt die Einzelheiten.
+Die Karte **Angebotsdetails** zeigt die einzelnen Positionen, die steuerliche Behandlung und den Gesamtbetrag.
 
 | Punkt | Worauf Sie achten |
 | --- | --- |
-| Festpreis | Der Gesamtbetrag, den Sie zahlen |
+| Festpreis | Der Gesamtbetrag, den Sie zahlen (darüber stehen Positionen und z. B. Umsatzsteuer (Reverse-Charge)) |
 | Währung | EUR, USD oder CNY |
-| Gültig bis | Der letzte Tag. Die Karte nennt auch die Restzeit, etwa „noch 5 Tage“. Meist 14 Tage, die Kanzlei kann 1 bis 60 Tage festlegen. |
+| Gültig bis | Der letzte Tag. Die Karte nennt auch die Restzeit, etwa „noch 11 Tage“. Meist 14 Tage, die Kanzlei kann 1 bis 60 Tage festlegen. |
 | Fassung | Ein neueres Angebot ersetzt ein älteres. |
 
 Ist das Datum vorbei, zeigt die Karte „Abgelaufen“. Siehe „Wenn etwas nicht klappt“ unten.
 
-{/* screenshot: client-quote-confirm | Mandat mit einem Angebot: Festpreis 1.200 EUR, gültig bis zu einem Datum in 10 Tagen und die Schaltfläche „Bestätigen & bezahlen“; Demo-Mandant „Demo GmbH“ | role=client | url=/orbid/client */}
+{/* screenshot: client-quote-confirm | Mandat mit geöffneten Angebotsdetails: zwei Positionen, Umsatzsteuer (Reverse-Charge), Festpreis 1.200,00 EUR, gültig bis 29.11.2026 (noch 11 Tage) und die Schaltfläche „Angebot prüfen 1.200,00 €“; Mandant „Muster GmbH“ | role=client | url=/orbid/client */}
+<Frame caption="Festpreisangebot mit Positionen, Steuerhinweis und Gültigkeit prüfen">
+  <img src="/images/screenshots/de/client-quote-confirm.png" alt="Orbid AI: Mandat mit geöffneten Angebotsdetails: zwei Positionen, Umsatzsteuer (Reverse-Charge), Festpreis 1.200,00 EUR, gültig bis 29.11.2026 (noch 11 Tage) und die Schaltfläche „Angebot prüfen 1.200,00 €“; Mandant „Muster GmbH“" />
+</Frame>
 
 ## Was bedeuten die Statusangaben?
 
@@ -38,7 +41,7 @@ Ihr Mandat zeigt eine dieser Bezeichnungen.
 | Prüfung ausstehend | Gesendet. Wir organisieren einen Anwalt für die Prüfung. |
 | Angenommen | Die Kanzlei hat Ihr Mandat angenommen. Ein Angebot folgt. |
 | Abgelehnt | Die Kanzlei hat abgelehnt. Sie können bearbeiten und erneut einreichen. |
-| Angebot erstellt | Die Kanzlei hat einen Festpreis genannt. Bestätigen und bezahlen Sie, damit die Arbeit beginnt. |
+| Angebot erstellt | Ihre Kanzlei hat einen Festpreis angeboten. Prüfen Sie das Angebot und die Zahlungsmöglichkeiten. |
 | Bezahlt | Bezahlt. Der Anwalt hat mit der Arbeit begonnen. |
 | Zur Überarbeitung zurückgegeben | Die Kanzlei hat Ihr Mandat zurückgegeben. Nehmen Sie die Änderungen vor und senden Sie es erneut. |
 | Storniert | Das Mandat wurde storniert. Es passiert nichts mehr. |
@@ -53,7 +56,12 @@ Ihr Mandat zeigt eine dieser Bezeichnungen.
     Achten Sie darauf, dass es das neueste ist und noch nicht abgelaufen.
   </Step>
   <Step title="Bezahlen">
-    Wählen Sie **Bestätigen & bezahlen** und folgen Sie den Schritten für Ihre Zahlungsart.
+    Wählen Sie **Angebot prüfen** und folgen Sie den Schritten für Ihre Zahlungsart.
+
+    {/* screenshot: client-payment-options | Tab „Zahlung“ mit den Optionen „Kredit- oder Debitkarte“ und „Banküberweisung“, Verwendungszweck „ORB-DEMO-101“ sowie der Schaltfläche „Ich habe überwiesen“; Mandant „Muster GmbH“ | role=client | url=/orbid/client */}
+    <Frame caption="Kartenzahlung oder Banküberweisung mit Mandatsreferenz wählen">
+      <img src="/images/screenshots/de/client-payment-options.png" alt="Orbid AI: Tab „Zahlung“ mit den Optionen „Kredit- oder Debitkarte“ und „Banküberweisung“, Verwendungszweck „ORB-DEMO-101“ sowie der Schaltfläche „Ich habe überwiesen“; Mandant „Muster GmbH“" />
+    </Frame>
   </Step>
 </Steps>
 

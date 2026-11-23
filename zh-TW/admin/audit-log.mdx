@@ -1,7 +1,7 @@
 ---
 icon: "clock-rotate-left"
 title: "查看並匯出稽核日誌"
-description: "查看誰在 Orbid AI 組織內做了哪些變更，並匯出最多 5,000 列的 CSV 檔案。"
+description: "查看誰在 Orbid AI 組織內變更了成員、權限或交付紀錄，依事件與日期篩選，並匯出最多 5,000 列的 CSV 檔案。"
 sidebarTitle: "稽核日誌"
 keywords: ["稽核日誌", "匯出 CSV", "操作紀錄", "法遵", "Orbid"]
 ---
@@ -18,8 +18,12 @@ keywords: ["稽核日誌", "匯出 CSV", "操作紀錄", "法遵", "Orbid"]
   </Step>
   <Step title="篩選">
     使用 **事件（Event）**、**從** 與 **至**。選擇 **載入更多** 可看到更早的紀錄。
+
+    {/* screenshot: settings-audit-log | 稽核日誌篩選為最近 30 天的「成員已受邀」，顯示數列紀錄與「匯出 CSV」按鈕；事務所「範例聯合法律事務所」 | role=admin | url=/orbid/settings/audit */}
+    <Frame caption="依事件與日期區間篩選組織稽核日誌並匯出 CSV">
+      <img src="/images/screenshots/zh-TW/settings-audit-log.png" alt="Orbid AI 稽核日誌篩選為最近 30 天的「成員已受邀」，顯示數列紀錄與「匯出 CSV」按鈕；事務所「範例聯合法律事務所」" />
+    </Frame>
   </Step>
-  {/* screenshot: settings-audit-log | 稽核日誌篩選為最近 30 天的「成員已受邀」，顯示數列紀錄與「匯出 CSV」按鈕；示範事務所「Muster Rechtsanwälte」 | role=admin | url=/orbid/settings/audit */}
   <Step title="匯出">
     選擇 **匯出 CSV**。
   </Step>

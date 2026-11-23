@@ -1,12 +1,12 @@
 ---
 icon: "paper-plane"
 title: "Deliver documents to a client"
-description: "Learn how to deliver documents to your client in Orbid AI: handle comments in the export menu, confirm the delivery and release the finished files."
+description: "Learn how to deliver client documents in Orbid AI: handle comments in the export menu, approve delivery in the Deliveries tab and release final files."
 sidebarTitle: "Deliver documents"
 keywords: ["deliver documents", "comment handling", "approve and deliver", "Orbid"]
 ---
 
-To deliver, check your files, select **Deliver** and confirm in the **Confirm delivery** window. The client sees your files only after you do.
+To deliver, check your files, open the **Deliveries** tab and confirm under **Approve and deliver**. The client sees your files only after you do.
 
 ## Before you start
 
@@ -19,13 +19,22 @@ To deliver, check your files, select **Deliver** and confirm in the **Confirm de
   </Step>
   <Step title="Choose how to handle comments">
     Comments are handled in the export menu. Choose **Keep comments (n)** or **Remove all comments**, where n is the number of comments. Then choose which version to export. See the table below.
+
+    {/* screenshot: counsel-delivery-comments | Export menu with "Keep comments (4)" and "Remove all comments" and the two versions, Lawyer version and Client version; firm "Example Legal LLP" matter with 4 comments | role=lawyer | url=/orbid/counsel */}
+    <Frame caption="Choose comment handling and client vs lawyer version in the export menu">
+      <img src="/images/screenshots/en/counsel-delivery-comments.png" alt="Orbid AI: Export menu with 'Keep comments (4)' and 'Remove all comments' and the two versions, Lawyer version and Client version; firm 'Example Legal LLP' matter with 4 comments" />
+    </Frame>
   </Step>
-  {/* screenshot: counsel-delivery-comments | Export menu with "Keep comments (4)" and "Remove all comments" and the two versions, Lawyer version and Client version; demo matter with 4 comments | role=lawyer | url=/orbid/counsel */}
-  <Step title="Select Deliver">
-    Select **Deliver**. The **Confirm delivery** window opens.
+  <Step title="Open the Deliveries tab">
+    In the right pane, open the **Deliveries** tab and check the files listed above **Approve and deliver**.
   </Step>
-  <Step title="Confirm">
-    Enter **Your name** and tick "I am authorised to release this draft to the client". Then select **Deliver**, or **Cancel** to go back.
+  <Step title="Approve and deliver">
+    Tick "I have reviewed all files above (including reports) and approve delivery to the client", enter **Signing lawyer**, select the deliverable under **Choose a deliverable**, select **Approve and deliver all files** and confirm in the **Confirm delivery** dialog (if unresolved high-risk items remain, choose **Cancel** or **Deliver anyway**).
+
+    {/* screenshot: counsel-confirm-delivery | Deliveries tab showing the "Approve and deliver all files" button behind the centered "Confirm delivery" high-risk warning dialog with Cancel and Deliver anyway actions; firm "Example Legal LLP" | role=lawyer | url=/orbid/counsel */}
+    <Frame caption="Approve all deliverables and confirm high-risk review alerts before release">
+      <img src="/images/screenshots/en/counsel-confirm-delivery.png" alt="Orbid AI: Deliveries tab showing the 'Approve and deliver all files' button behind the centered 'Confirm delivery' high-risk warning dialog with Cancel and Deliver anyway actions; firm 'Example Legal LLP'" />
+    </Frame>
   </Step>
 </Steps>
 
@@ -46,7 +55,7 @@ The lawyer version includes internal notes. Do not send it to the client.
 
 ## What does the client see?
 
-The client sees the files in their workspace and confirms receipt. The matter then shows "Delivery to confirm" until they do.
+The client sees the files in their workspace and confirms receipt. The matter then shows "To sign off" until they do.
 
 <Warning>
 Orbid's AI is an aid. You must review and approve everything you deliver.
@@ -57,7 +66,7 @@ Orbid's AI is an aid. You must review and approve everything you deliver.
 | What you see | What to do |
 | --- | --- |
 | A warning about unresolved high-risk findings | Go back to **Review** and deal with them, or continue if you have checked them. |
-| You cannot confirm | Check that you entered **Your name** and ticked the authorisation box. |
+| You cannot confirm | Check that you ticked the approval checkbox, entered **Signing lawyer** and selected a deliverable. |
 | “Action failed” | Try again in a moment. |
 
 ## Related

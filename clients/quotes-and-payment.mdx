@@ -6,27 +6,30 @@ sidebarTitle: "Quotes and payment"
 keywords: ["quote", "payment", "confirm and pay", "Orbid", "legal fees"]
 ---
 
-After the firm accepts your matter, it sends a fixed price. Check it and select **Confirm & pay**. The lawyer starts work once you have paid.
+After the firm accepts your matter, it sends a fixed price. Check **Quote details**, select **Review quote** and complete payment. The lawyer starts work once payment is confirmed.
 
 ## Before you start
 
-- Wait until your matter shows a quote. You see "Your lawyer set a fixed price. Confirm and pay to start the work."
+- Wait until your matter shows a quote. You see "Your lawyer set a fixed price. Review the quote and payment options."
 - If your company limits who can pay, make sure your account is allowed to. Otherwise ask your company administrator. An approver or finance member can pay.
 
 ## What should I check?
 
-A quote card shows the details.
+A **Quote details** card shows the line items, tax treatment and total.
 
 | Item | What to look for |
 | --- | --- |
-| Fixed price | The total you will pay |
+| Fixed price | The total you will pay (with any tax or VAT reverse charge shown above it) |
 | Currency | EUR, USD or CNY |
-| Valid until | The last day. The card also says how many days are left, such as “5 days left”. Usually 14 days; the firm can set 1 to 60. |
+| Valid until | The last day. The card also says how many days are left, such as “11 days left”. Usually 14 days; the firm can set 1 to 60. |
 | Version | A newer quote replaces an older one. |
 
 If the date has passed, the card says "Expired". See "If something goes wrong" below.
 
-{/* screenshot: client-quote-confirm | Matter open on a quote: fixed price EUR 1,200, valid until a date 10 days away, and the "Confirm & pay" button; demo client "Demo GmbH" | role=client | url=/orbid/client */}
+{/* screenshot: client-quote-confirm | Matter open on Quote details: two line items, VAT reverse charge, fixed price EUR 1,200.00, valid until 11/29/2026 (11 days left) and the "Review quote €1,200.00" button; client "Acme Robotics Ltd." | role=client | url=/orbid/client */}
+<Frame caption="Review fixed-price quote line items, tax treatment and validity date">
+  <img src="/images/screenshots/en/client-quote-confirm.png" alt="Orbid AI: Matter open on Quote details: two line items, VAT reverse charge, fixed price EUR 1,200.00, valid until 11/29/2026 (11 days left) and the 'Review quote €1,200.00' button; client 'Acme Robotics Ltd.'" />
+</Frame>
 
 ## What do the status labels mean?
 
@@ -38,7 +41,7 @@ Your matter shows one of these labels.
 | Awaiting review | Submitted. We are arranging a lawyer to review it. |
 | Accepted | The firm accepted your matter. A quote follows. |
 | Declined | The firm declined. You can edit and resubmit. |
-| Quoted | Your lawyer set a fixed price. Confirm and pay to start the work. |
+| Quoted | Your lawyer set a fixed price. Review the quote and payment options. |
 | Paid | Paid. Your lawyer has started work. |
 | Returned for changes | The firm sent your matter back. Make the changes and send it again. |
 | Cancelled | The matter was cancelled. Nothing more happens. |
@@ -53,7 +56,12 @@ Your matter shows one of these labels.
     Make sure it is the latest one and has not run out.
   </Step>
   <Step title="Pay">
-    Select **Confirm & pay** and follow the steps for your payment method.
+    Select **Review quote** and follow the steps for your payment option.
+
+    {/* screenshot: client-payment-options | Payment tab showing "Credit or debit card" and "Bank transfer" options, payment reference "ORB-DEMO-101" and the "I have transferred" button; client "Acme Robotics Ltd." | role=client | url=/orbid/client */}
+    <Frame caption="Choose card payment or bank transfer with your matter reference">
+      <img src="/images/screenshots/en/client-payment-options.png" alt="Orbid AI: Payment tab showing 'Credit or debit card' and 'Bank transfer' options, payment reference 'ORB-DEMO-101' and the 'I have transferred' button; client 'Acme Robotics Ltd.'" />
+    </Frame>
   </Step>
 </Steps>
 

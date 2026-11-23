@@ -14,30 +14,64 @@ keywords: ["送出案件", "新案件", "客戶收件", "Orbid", "法律諮詢"]
 - 能說明您情況的檔案，例如合約或信件。
 - 允許 Orbid 彈出視窗的瀏覽器。**新建事項** 會在新分頁開啟。
 
-開始後，上方會有一條進度列，顯示五個步驟：選擇業務、說明需求、核對資料、驗證身分、查看進度。
+開始後，上方會有一條進度列，顯示六個步驟：開始委託、選擇業務、說明需求、核對資料、驗證身分、查看進度。
 
 <Steps>
   <Step title="登入">
-    開啟事務所給您的連結。輸入電子郵件，再輸入 Orbid 寄給您的驗證碼。Google、Microsoft 和微信登入目前顯示「即將開放」，請使用電子郵件。
+    開啟事務所給您的連結。輸入電子郵件並選擇 **寄送驗證碼**，再輸入 Orbid 寄給您的一次性驗證碼。您也可以使用 **使用 Microsoft 繼續**、**使用 Google 繼續**，或展開 **地區登入方式**。
+
+    {/* screenshot: intake-sign-in | 客戶登入畫面，顯示「yating.lin@example.com」電子郵件輸入欄、「寄送驗證碼」按鈕、「使用 Microsoft 繼續」與「使用 Google 繼續」按鈕，以及下方的「地區登入方式」 | role=client | url=/orbid/login/preview */}
+    <Frame caption="客戶以電子郵件驗證碼或單一登入進入系統">
+      <img src="/images/screenshots/zh-TW/intake-sign-in.png" alt="Orbid AI 客戶登入畫面，顯示「yating.lin@example.com」電子郵件輸入欄、「寄送驗證碼」按鈕、「使用 Microsoft 繼續」與「使用 Google 繼續」按鈕，以及下方的「地區登入方式」" />
+    </Frame>
   </Step>
   <Step title="選擇新建事項">
-    在首頁選擇 **新建事項**。Orbid 會在新分頁開啟「新建委託」，請在那個分頁繼續操作。
+    在首頁選擇 **新建事項**。Orbid 會在新分頁開啟「說明委託事項」，請在那個分頁繼續操作。
+
+    {/* screenshot: intake-new-matter-entry | 「說明委託事項」起始畫面，顯示新案件入口與「您有未完成的事項」清單及「繼續填寫」按鈕；客戶「範例科技股份有限公司」 | role=client | url=/orbid/intake */}
+    <Frame caption="開始新案件或繼續填寫未完成的事項">
+      <img src="/images/screenshots/zh-TW/intake-new-matter-entry.png" alt="Orbid AI 「說明委託事項」起始畫面，顯示新案件入口與「您有未完成的事項」清單及「繼續填寫」按鈕；客戶「範例科技股份有限公司」" />
+    </Frame>
   </Step>
   <Step title="選擇業務">
-    搜尋最接近的服務，例如「設立公司」或「NDA」。如果都不符合，請選擇「其他」，再用幾個字說明。
+    在 **1 業務** 的雙欄卡片清單中選擇最接近的服務，例如「設立公司」或「NDA」。如果都不符合，請選擇「其他」，再用幾個字說明。
+
+    {/* screenshot: intake-select-service | 案件步驟「選擇業務」，顯示「1 業務」雙欄卡片清單，已選取「NDA」，並展開業務說明面板（「適用情景」、「通常需要準備」與「交付成果」）；客戶「範例科技股份有限公司」 | role=client | url=/orbid/intake/new */}
+    <Frame caption="選擇業務類型卡片並檢視常見交付成果">
+      <img src="/images/screenshots/zh-TW/intake-select-service.png" alt="Orbid AI 案件步驟「選擇業務」，顯示「1 業務」雙欄卡片清單，已選取「NDA」，並展開業務說明面板（「適用情景」、「通常需要準備」與「交付成果」）；客戶「範例科技股份有限公司」" />
+    </Frame>
   </Step>
-  {/* screenshot: intake-select-service | 案件步驟「選擇服務」，搜尋框輸入「NDA」，已選取一個結果，並展開「通常會包含哪些工作」面板；示範客戶「Demo GmbH」 | role=client | url=/orbid/intake/new */}
   <Step title="說明需求">
     Orbid 會用引導式問題，一次問一題，例如「第 3 題，共 8 題」。這不是自由聊天，您只要回答畫面上的問題。問題可能會問您所在和要前往的國家或地區，以及您是公司、個人，還是代表他人的代理人。再加入您的檔案。
+
+    {/* screenshot: intake-describe-questions | 案件步驟「說明需求」，左側顯示引導式收件提問，右側整理案件重點摘要；客戶「範例科技股份有限公司」 | role=client | url=/orbid/intake/ask */}
+    <Frame caption="逐題回答引導式提問並即時整理案件重點">
+      <img src="/images/screenshots/zh-TW/intake-describe-questions.png" alt="Orbid AI 案件步驟「說明需求」，左側顯示引導式收件提問，右側整理案件重點摘要；客戶「範例科技股份有限公司」" />
+    </Frame>
   </Step>
   <Step title="核對資料">
-    閱讀 Orbid 寫好的摘要，有錯的地方請修正。
+    核對您的聯絡人與公司資料，修正有誤的欄位，再選擇 **確認，繼續到身份資料**。
+
+    {/* screenshot: intake-review-details | 案件步驟「核對資料」，顯示「留下聯絡方式」表單（聯絡人資料與「範例科技股份有限公司」的公司資料），以及底部的「確認，繼續到身份資料」 | role=client | url=/orbid/intake/review */}
+    <Frame caption="核對聯絡人與公司資料後前往上傳身分文件">
+      <img src="/images/screenshots/zh-TW/intake-review-details.png" alt="Orbid AI 案件步驟「核對資料」，顯示「留下聯絡方式」表單（聯絡人資料與「範例科技股份有限公司」的公司資料），以及底部的「確認，繼續到身份資料」" />
+    </Frame>
   </Step>
   <Step title="驗證身分">
     上傳身分證明文件。請見[上傳身分證明文件](/zh-TW/clients/identity-documents)。然後選擇 **提交並鎖定**。
+
+    {/* screenshot: intake-verify-upload | 「驗證身分」步驟，清單有三個必填項目；第一項已上傳檔案「範例-簽署人護照.pdf」，其餘顯示「上傳檔案」，下方有「提交並鎖定」；客戶「範例科技股份有限公司」 | role=client | url=/orbid/intake/new | reuse=true */}
+    <Frame caption="在驗證清單中逐項上傳必填的身分證明文件">
+      <img src="/images/screenshots/zh-TW/intake-verify-upload.png" alt="Orbid AI 「驗證身分」步驟，清單有三個必填項目；第一項已上傳檔案「範例-簽署人護照.pdf」，其餘顯示「上傳檔案」，下方有「提交並鎖定」；客戶「範例科技股份有限公司」" />
+    </Frame>
   </Step>
   <Step title="查看進度">
     送出後，這個步驟會顯示案件進行到哪裡。請見[追蹤案件進度](/zh-TW/clients/track-your-matter)。
+
+    {/* screenshot: client-home-progress | 客戶首頁，已開啟一件案件，進度列停在「律師審核」；客戶「範例科技股份有限公司」，案件「在德國設立公司」 | role=client | url=/orbid/client | reuse=true */}
+    <Frame caption="透過進度列追蹤收件、律師審核、付款與交付狀態">
+      <img src="/images/screenshots/zh-TW/client-home-progress.png" alt="Orbid AI 客戶首頁，已開啟一件案件，進度列停在「律師審核」；客戶「範例科技股份有限公司」，案件「在德國設立公司」" />
+    </Frame>
   </Step>
 </Steps>
 
@@ -51,7 +85,7 @@ keywords: ["送出案件", "新案件", "客戶收件", "Orbid", "法律諮詢"]
 
 **送出後可以修改答案嗎？** 律師審核期間不行。如果事務所婉拒，您可以[編輯並重新送出](/zh-TW/clients/resubmit-a-declined-matter)。
 
-**可以先停下來，之後再繼續嗎？** 可以。未完成的案件會出現在「您有尚未完成的案件」下方。請選擇 **繼續**。
+**可以先停下來，之後再繼續嗎？** 可以。未完成的案件會出現在「您有未完成的事項」下方。請選擇 **繼續填寫**。
 
 ## 遇到問題時
 

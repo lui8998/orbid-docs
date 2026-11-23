@@ -1,7 +1,7 @@
 ---
 icon: "id-card"
 title: "上傳身分證明文件"
-description: "了解 Orbid 接受哪些身分證明檔案、大小限制、事務所為何需要，以及送出後會發生什麼事。"
+description: "了解 Orbid AI 接受哪些身分證明檔案與大小限制、事務所為何要求 KYC 驗證，以及簽署送出後的審核流程。"
 sidebarTitle: "身分證明文件"
 keywords: ["KYC", "身分驗證", "上傳文件", "檔案限制", "Orbid", "客戶身分審查"]
 ---
@@ -32,13 +32,22 @@ keywords: ["KYC", "身分驗證", "上傳文件", "檔案限制", "Orbid", "客�
   </Step>
   <Step title="為每個項目上傳檔案">
     在項目旁選擇 **上傳檔案**。如果要換檔案，請選擇 **移除**，再上傳另一個。
+
+    {/* screenshot: intake-verify-upload | 「驗證身分」步驟，清單有三個必填項目；第一項已上傳檔案「範例-簽署人護照.pdf」，其餘顯示「上傳檔案」，下方有「提交並鎖定」；客戶「範例科技股份有限公司」 | role=client | url=/orbid/intake/new */}
+    <Frame caption="在驗證清單中逐項上傳必填的身分證明文件">
+      <img src="/images/screenshots/zh-TW/intake-verify-upload.png" alt="Orbid AI 「驗證身分」步驟，清單有三個必填項目；第一項已上傳檔案「範例-簽署人護照.pdf」，其餘顯示「上傳檔案」，下方有「提交並鎖定」；客戶「範例科技股份有限公司」" />
+    </Frame>
   </Step>
-  {/* screenshot: intake-verify-upload | 「驗證」步驟，清單有三個必填項目；第一項已上傳檔案「passport.pdf」，其餘顯示「上傳檔案」；示範客戶「Demo GmbH」 | role=client | url=/orbid/intake/new */}
   <Step title="簽名">
     閱讀同意內容，並輸入簽署人的姓名。
   </Step>
   <Step title="送出">
-    選擇 **送出並鎖定（Submit and lock）**。如果有必填項目沒有檔案，Orbid 會告訴您是哪一項。
+    選擇 **提交並鎖定**。如果有必填項目沒有檔案，Orbid 會告訴您是哪一項。
+
+    {/* screenshot: intake-verify-sign-submit | 「驗證身分」步驟捲動至同意聲明與簽署區，三項必填文件皆已上傳、勾選同意框、輸入簽署人「林雅婷」，下方為可點擊的「提交並鎖定」按鈕；客戶「範例科技股份有限公司」 | role=client | url=/orbid/intake/verify */}
+    <Frame caption="勾選同意聲明、輸入簽署人姓名並提交鎖定">
+      <img src="/images/screenshots/zh-TW/intake-verify-sign-submit.png" alt="Orbid AI 「驗證身分」步驟捲動至同意聲明與簽署區，三項必填文件皆已上傳、勾選同意框、輸入簽署人「林雅婷」，下方為可點擊的「提交並鎖定」按鈕；客戶「範例科技股份有限公司」" />
+    </Frame>
   </Step>
 </Steps>
 

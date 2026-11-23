@@ -1,7 +1,7 @@
 ---
 icon: "clock-rotate-left"
 title: "Review and export the audit log"
-description: "See who changed what in your Orbid AI organization, and export up to 5,000 rows to a CSV file."
+description: "See who changed what in your Orbid AI organization, filter member, access and delivery events, and export up to 5,000 audit rows to a CSV file."
 sidebarTitle: "Audit log"
 keywords: ["audit log", "CSV export", "activity history", "compliance", "Orbid"]
 ---
@@ -18,8 +18,12 @@ The **Audit log** shows who changed what in your organization. Administrators ca
   </Step>
   <Step title="Filter">
     Use **Event**, **From** and **To**. Select **Load more** to see older rows.
+
+    {/* screenshot: settings-audit-log | Audit log filtered to "Member invited" for the last 30 days, with several rows and the "Export CSV" button; firm "Example Legal LLP" | role=admin | url=/orbid/settings/audit */}
+    <Frame caption="Filter organization audit events by type and date range, then export CSV">
+      <img src="/images/screenshots/en/settings-audit-log.png" alt="Orbid AI: Audit log filtered to 'Member invited' for the last 30 days, with several rows and the 'Export CSV' button; firm 'Example Legal LLP'" />
+    </Frame>
   </Step>
-  {/* screenshot: settings-audit-log | Audit log filtered to "Member invited" for the last 30 days, with several rows and the "Export CSV" button; demo firm "Muster Rechtsanwälte" | role=admin | url=/orbid/settings/audit */}
   <Step title="Export">
     Select **Export CSV**.
   </Step>

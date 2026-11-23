@@ -22,19 +22,23 @@ Ihr Arbeitsbereich zeigt jedes Mandat, seinen Fortschritt, Ihre Nachrichten und 
 
 Ihre Startseite sortiert die Mandate in drei Gruppen: **Wartet auf dich**, **In Bearbeitung** und **Geliefert**. Mandate, die Sie betreffen, erscheinen zuerst.
 
-{/* screenshot: client-matter-list-needs-you | Startseite des Mandanten mit der Gruppe „Wartet auf dich“ und einem Mandat mit der Markierung „Umfang offen“ sowie der Gruppe „In Bearbeitung“ mit einem weiteren Mandat; Demo-Mandant „Demo GmbH“ | role=client | url=/orbid/client */}
+{/* screenshot: client-matter-list-needs-you | Startseite des Mandanten mit der Gruppe „Wartet auf dich“ (Mandate „Aktion nötig“ und „Zur Abnahme“) sowie der Gruppe „In Bearbeitung“ („Beim Anwalt“); Mandant „Muster GmbH“ | role=client | url=/orbid/client */}
+<Frame caption="Mandate gruppiert nach Aktion nötig, In Bearbeitung und Übergeben">
+  <img src="/images/screenshots/de/client-matter-list-needs-you.png" alt="Orbid AI: Startseite des Mandanten mit der Gruppe „Wartet auf dich“ (Mandate „Aktion nötig“ und „Zur Abnahme“) sowie der Gruppe „In Bearbeitung“ („Beim Anwalt“); Mandant „Muster GmbH“" />
+</Frame>
 
 Jedes Mandat trägt außerdem ein kleines Etikett, das sagt, was gerade passiert.
 
 | Etikett | Bedeutung |
 | --- | --- |
-| Wird beschrieben | Sie schreiben Ihre Antworten noch. |
-| Umfang offen | Prüfen und bestätigen Sie, was die Arbeit umfasst. |
-| Wartet auf dich | Ein Schritt wartet auf Sie. |
-| Wartet auf eine Anwältin oder einen Anwalt | Die Kanzlei organisiert einen Anwalt. Von Ihnen ist nichts nötig. |
-| Anwaltsprüfung | Der Anwalt liest Ihr Mandat. |
-| Übergabe zu bestätigen | Ihre Dokumente sind da. Bestätigen Sie den Erhalt. |
-| Geliefert | Das Mandat ist abgeschlossen. |
+| Aktion nötig | Ein Schritt, eine Bestätigung oder ein Angebot wartet auf Sie. |
+| Zur Abnahme | Ihre Dokumente sind da. Bestätigen Sie den Erhalt. |
+| XiaoOu arbeitet daran | Der KI-Assistent ordnet Ihre Angaben oder Dateien. |
+| Anwalt wird zugewiesen | Die Kanzlei organisiert einen Anwalt. Von Ihnen ist nichts nötig. |
+| Beim Anwalt | Ihr Anwalt prüft oder bearbeitet das Mandat. |
+| In Bearbeitung | Das Mandat wird bearbeitet. |
+| Eingegangen | Ihre Einreichung ist eingegangen. |
+| Abgeschlossen | Das Mandat ist abgeschlossen. |
 
 ## Wie schreibe ich der Kanzlei?
 
@@ -44,6 +48,11 @@ Jedes Mandat trägt außerdem ein kleines Etikett, das sagt, was gerade passiert
   </Step>
   <Step title="Empfänger wählen">
     Wählen Sie unter „An“ XiaoOu (den KI-Assistenten von Orbid) oder Ihren Anwalt. Eine Nachricht bedeutet nicht, dass die Kanzlei Ihr Mandat angenommen hat.
+
+    {/* screenshot: client-message-recipient | Nachrichtenfeld im Mandantenbereich mit geöffnetem Empfänger-Auswahlmenü („Ihr Anwalt“ und „XiaoOu (KI-Rechtsassistent)“); Mandant „Muster GmbH“ | role=client | url=/orbid/client */}
+    <Frame caption="Nachrichtenempfänger zwischen Anwalt und XiaoOu wechseln">
+      <img src="/images/screenshots/de/client-message-recipient.png" alt="Orbid AI: Nachrichtenfeld im Mandantenbereich mit geöffnetem Empfänger-Auswahlmenü („Ihr Anwalt“ und „XiaoOu (KI-Rechtsassistent)“); Mandant „Muster GmbH“" />
+    </Frame>
   </Step>
   <Step title="Schreiben und senden">
     Tippen Sie Ihre Nachricht und senden Sie sie ab.
@@ -58,12 +67,17 @@ Die KI von Orbid ist ein Hilfsmittel. Fragen Sie Ihren Anwalt, wenn Sie bei etwa
 
 Der Anwalt kann Sie bitten, einige Ausweisunterlagen erneut hochzuladen. Diese Punkte stehen dann wieder auf „hochzuladen“. Laden Sie dafür neue Dateien hoch. Ihre alten Dateien bleiben gespeichert, gelten aber nicht als bestanden.
 
+{/* screenshot: client-requested-documents | Mandat im Mandantenbereich mit dem gelben Hinweis „Ausstehende Unterlagen“ („Handelsregisterauszug“ und „Unterzeichneter Gesellschafterbeschluss für den Vertriebsvertrag“ mit Hinweisen des Anwalts) neben der Dateileiste rechts; Mandant „Muster GmbH“ | role=client | url=/orbid/client */}
+<Frame caption="Auf Anfragen der Kanzlei nach zusätzlichen Unterlagen antworten">
+  <img src="/images/screenshots/de/client-requested-documents.png" alt="Orbid AI: Mandat im Mandantenbereich mit dem gelben Hinweis „Ausstehende Unterlagen“ („Handelsregisterauszug“ und „Unterzeichneter Gesellschafterbeschluss für den Vertriebsvertrag“ mit Hinweisen des Anwalts) neben der Dateileiste rechts; Mandant „Muster GmbH“" />
+</Frame>
+
 ## Wenn etwas nicht klappt
 
 | Was Sie sehen | Was zu tun ist |
 | --- | --- |
 | Sie sehen ein Mandat nicht | Melden Sie sich mit dem Konto des Unternehmens an, dem das Mandat gehört. Ihr Unternehmen kann ein Mandat auf bestimmte Personen beschränken. Fragen Sie Ihre Verwaltung. |
-| Ein Mandat zeigt „Wartet auf eine Anwältin oder einen Anwalt“ | Warten Sie. Die Kanzlei organisiert einen Anwalt. Von Ihnen ist nichts nötig. |
+| Ein Mandat zeigt „Anwalt wird zugewiesen“ | Warten Sie. Die Kanzlei organisiert einen Anwalt. Von Ihnen ist nichts nötig. |
 | Das Mandat wurde abgelehnt | Siehe [Abgelehntes Mandat erneut einreichen](/de/clients/resubmit-a-declined-matter). |
 
 ## Weiterführend

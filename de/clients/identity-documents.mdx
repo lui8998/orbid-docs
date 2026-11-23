@@ -1,7 +1,7 @@
 ---
 icon: "id-card"
 title: "Ausweisunterlagen hochladen"
-description: "Welche Dateien Orbid für die Identitätsprüfung annimmt, welche Größen erlaubt sind, warum die Kanzlei sie braucht und was danach geschieht."
+description: "Welche Ausweisdateien Orbid AI für die Identitätsprüfung annimmt, welche Größen erlaubt sind, warum die Kanzlei sie braucht und was folgt."
 sidebarTitle: "Ausweisunterlagen"
 keywords: ["KYC", "Identitätsprüfung", "Ausweis hochladen", "Dateigrößen", "Orbid"]
 ---
@@ -32,13 +32,22 @@ Leere Dateien und passwortgeschützte PDFs werden nicht angenommen. Eine Datei u
   </Step>
   <Step title="Pro Punkt eine Datei hochladen">
     Wählen Sie neben einem Punkt **Datei hochladen**. Um eine Datei auszutauschen, wählen Sie **Entfernen** und laden eine andere hoch.
+
+    {/* screenshot: intake-verify-upload | Schritt Prüfung mit einer Checkliste aus drei Pflichtpunkten; beim ersten steht die hochgeladene Datei „muster-reisepass.pdf“, bei den anderen „Datei hochladen“, unten „Absenden und sperren“; Mandant „Muster GmbH“ | role=client | url=/orbid/intake/new */}
+    <Frame caption="Erforderliche Ausweisunterlagen in der Prüf-Checkliste hochladen">
+      <img src="/images/screenshots/de/intake-verify-upload.png" alt="Orbid AI: Schritt Prüfung mit einer Checkliste aus drei Pflichtpunkten; beim ersten steht die hochgeladene Datei „muster-reisepass.pdf“, bei den anderen „Datei hochladen“, unten „Absenden und sperren“; Mandant „Muster GmbH“" />
+    </Frame>
   </Step>
-  {/* screenshot: intake-verify-upload | Schritt Prüfung mit einer Checkliste aus drei Pflichtpunkten; beim ersten steht die hochgeladene Datei „passport.pdf“, bei den anderen „Datei hochladen“; Demo-Mandant „Demo GmbH“ | role=client | url=/orbid/intake/new */}
   <Step title="Unterschreiben">
     Lesen Sie den Einwilligungstext und geben Sie den Namen der unterzeichnenden Person ein.
   </Step>
   <Step title="Absenden">
     Wählen Sie **Absenden und sperren**. Fehlt bei einem Pflichtpunkt die Datei, sagt Orbid Ihnen, bei welchem.
+
+    {/* screenshot: intake-verify-sign-submit | Schritt Prüfung im Bereich Einwilligung und Unterschrift mit allen drei hochgeladenen Pflichtdokumenten, gesetztem Häkchen, Name „Lena Weber“ und aktiver Schaltfläche „Absenden und sperren“; Mandant „Muster GmbH“ | role=client | url=/orbid/intake/verify */}
+    <Frame caption="Einwilligung bestätigen, Namen eingeben und Einreichung sperren">
+      <img src="/images/screenshots/de/intake-verify-sign-submit.png" alt="Orbid AI: Schritt Prüfung im Bereich Einwilligung und Unterschrift mit allen drei hochgeladenen Pflichtdokumenten, gesetztem Häkchen, Name „Lena Weber“ und aktiver Schaltfläche „Absenden und sperren“; Mandant „Muster GmbH“" />
+    </Frame>
   </Step>
 </Steps>
 

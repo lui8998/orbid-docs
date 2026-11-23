@@ -1,7 +1,7 @@
 ---
 icon: "id-card"
 title: "Upload identity documents"
-description: "See which identity files Orbid accepts, the size limits, why your law firm asks for them and what happens after you submit."
+description: "See which identity files Orbid AI accepts, file size limits, why your law firm asks for KYC documents and what happens after you submit."
 sidebarTitle: "Identity documents"
 keywords: ["KYC", "identity verification", "upload documents", "file limits", "Orbid"]
 ---
@@ -32,13 +32,22 @@ Empty files and password-protected PDFs are not accepted. Renaming a file does n
   </Step>
   <Step title="Upload a file for each item">
     Select **Upload file** next to an item. To swap a file, select **Remove** and upload another.
+
+    {/* screenshot: intake-verify-upload | Verify step with a checklist of three required items; the first shows an uploaded file "sample-passport.pdf", the others show "Upload file", with "Submit and lock" below; client "Acme Robotics Ltd." | role=client | url=/orbid/intake/new */}
+    <Frame caption="Upload required identity documents on the Verify checklist">
+      <img src="/images/screenshots/en/intake-verify-upload.png" alt="Orbid AI: Verify step with a checklist of three required items; the first shows an uploaded file 'sample-passport.pdf', the others show 'Upload file', with 'Submit and lock' below; client 'Acme Robotics Ltd.'" />
+    </Frame>
   </Step>
-  {/* screenshot: intake-verify-upload | Verify step with a checklist of three required items; the first shows an uploaded file "passport.pdf", the others show "Upload file"; demo client "Demo GmbH" | role=client | url=/orbid/intake/new */}
   <Step title="Sign">
     Read the consent text and type the name of the person who signs.
   </Step>
   <Step title="Submit">
     Select **Submit and lock**. If a required item has no file, Orbid says which one.
+
+    {/* screenshot: intake-verify-sign-submit | Verify step scrolled to the consent declaration and signature section with all three required documents uploaded, consent ticked, signer "Alex Morgan" entered and the active "Submit and lock" button; client "Acme Robotics Ltd." | role=client | url=/orbid/intake/verify */}
+    <Frame caption="Confirm consent, type your signatory name and lock the submission">
+      <img src="/images/screenshots/en/intake-verify-sign-submit.png" alt="Orbid AI: Verify step scrolled to the consent declaration and signature section with all three required documents uploaded, consent ticked, signer 'Alex Morgan' entered and the active 'Submit and lock' button; client 'Acme Robotics Ltd.'" />
+    </Frame>
   </Step>
 </Steps>
 

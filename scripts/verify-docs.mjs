@@ -61,12 +61,21 @@ for (const [lang, pre] of Object.entries(LANGS)) {
         if (en >= 4) { err(f, `untranslated? "${line.trim().slice(0, 70)}"`); break; }
       }
     }
-    // internal links
+    // internal links and image src existence
     for (const [, href] of raw.matchAll(/(?:\]\(|href=")(\/[^)"#\s]*)/g)) {
       const p = href.replace(/^\//, "").replace(/\/$/, "");
       if (p.startsWith("images/")) { if (!fs.existsSync(path.join(ROOT, p))) err(f, `missing image ${href}`); continue; }
       if (p && !exists(p)) err(f, `broken link ${href}`);
       if (pre && p && !p.startsWith(pre.replace(/\/$/, ""))) err(f, `link leaves language: ${href}`);
+    }
+    for (const m of raw.matchAll(/<Frame(?:\s+caption="([^"]*)")?>\s*\n\s*<img\s+src="(\/images\/[^"]+)"\s+alt="([^"]*)"\s*\/>/g)) {
+      const [, caption = "", src, alt] = m;
+      if (!fs.existsSync(path.join(ROOT, src.replace(/^\//, "")))) err(f, `missing screenshot ${src}`);
+      if (!alt || alt.length < (cjk ? 15 : 25)) err(f, `alt too short on ${src}`);
+      if (/\.png\b/i.test(alt)) err(f, `raw png filename in alt on ${src}`);
+      if (!/Orbid/i.test(alt)) err(f, `missing "Orbid" entity in alt on ${src}`);
+      if (!caption.trim()) err(f, `missing <Frame caption> on ${src}`);
+      if (caption.trim() === alt.trim()) err(f, `caption duplicates alt on ${src}`);
     }
     // balanced common components
     for (const c of ["Steps", "Step", "CardGroup", "Columns", "AccordionGroup", "Accordion", "Tabs", "Tab", "Frame", "Note", "Tip", "Warning", "Info"]) {
@@ -74,6 +83,18 @@ for (const [lang, pre] of Object.entries(LANGS)) {
       const close = (raw.match(new RegExp(`</${c}>`, "g")) || []).length;
       if (open !== close) err(f, `<${c}> open ${open} / close ${close}`);
     }
+    // Mintlify <Steps> drops non-<Step> direct children (e.g. <Frame> placed between </Step> and <Step>)
+    let inSteps = false, inStep = false;
+    raw.split("\n").forEach((line, idx) => {
+      const s = line.trim();
+      if (s.startsWith("<Steps")) inSteps = true;
+      else if (s.startsWith("</Steps>")) inSteps = false;
+      else if (s.startsWith("<Step ") || s === "<Step>") inStep = true;
+      else if (s.startsWith("</Step>")) inStep = false;
+      else if (inSteps && !inStep && (s.startsWith("{/* screenshot:") || s.startsWith("<Frame"))) {
+        err(f, `line ${idx + 1}: screenshot/<Frame> directly inside <Steps> outside <Step> (dropped by Mintlify)`);
+      }
+    });
   }
 }
 

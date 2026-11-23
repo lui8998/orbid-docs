@@ -583,9 +583,9 @@
             "pages": [
               "zh-TW/admin/team-and-roles",
               "zh-TW/admin/matter-access",
-              "zh-TW/admin/settings-overview",
               "zh-TW/admin/notifications",
-              "zh-TW/admin/audit-log"
+              "zh-TW/admin/audit-log",
+              "zh-TW/admin/settings-overview"
             ],
             "icon": "gear"
           },
@@ -767,9 +767,19 @@
   "seo": {
     "indexing": "navigable",
     "metatags": {
+      "og:type": "website",
       "og:site_name": "Orbid AI Help Center",
-      "twitter:card": "summary_large_image"
+      "og:image": "https://docs.orbid.dev/images/og-image.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "Orbid AI Help Center — guides for clients and law firms",
+      "twitter:card": "summary_large_image",
+      "twitter:image": "https://docs.orbid.dev/images/og-image.png",
+      "twitter:image:alt": "Orbid AI Help Center — guides for clients and law firms"
     }
+  },
+  "metadata": {
+    "timestamp": true
   },
   "integrations": {
     "ga4": {

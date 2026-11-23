@@ -14,30 +14,64 @@ To send a matter, sign in, choose a service and describe your situation. It is f
 - Any files that explain your situation, such as a contract or a letter.
 - A browser that allows pop-ups from Orbid. **New matter** opens in a new tab.
 
-When you start, a bar at the top shows five steps: Choose service, Describe needs, Review details, Verify identity and View progress.
+When you start, a bar at the top shows six steps: Start request, Choose service, Describe needs, Review details, Verify identity and View progress.
 
 <Steps>
   <Step title="Sign in">
-    Open the link from your firm. Enter your email and then the code Orbid sends you. Google, Microsoft and WeChat sign-in say "Coming soon", so use email.
+    Open the link from your firm. Enter your email and select **Send code**, then enter the one-time code Orbid sends you. You can also sign in with **Continue with Microsoft**, **Continue with Google**, or open **Regional sign-in options**.
+
+    {/* screenshot: intake-sign-in | Client sign-in card with Email input for "alex.morgan@example.com", "Send code" button, "Continue with Microsoft" and "Continue with Google" options and "Regional sign-in options" below | role=client | url=/orbid/login/preview */}
+    <Frame caption="Client sign-in with email verification code and SSO options">
+      <img src="/images/screenshots/en/intake-sign-in.png" alt="Orbid AI: Client sign-in card with Email input for 'alex.morgan@example.com', 'Send code' button, 'Continue with Microsoft' and 'Continue with Google' options and 'Regional sign-in options' below" />
+    </Frame>
   </Step>
   <Step title="Select New matter">
-    On your home page, select **New matter**. Orbid opens "Start a matter" in a new tab. Keep working in that tab.
+    On your home page, select **New matter**. Orbid opens "Describe your matter" in a new tab. Keep working in that tab.
+
+    {/* screenshot: intake-new-matter-entry | "Describe your matter" page showing the new matter intake entry and the "You have unfinished matters" list with a Continue button; client "Acme Robotics Ltd." | role=client | url=/orbid/intake */}
+    <Frame caption="Start a new matter or resume an unfinished draft">
+      <img src="/images/screenshots/en/intake-new-matter-entry.png" alt="Orbid AI: 'Describe your matter' page showing the new matter intake entry and the 'You have unfinished matters' list with a Continue button; client 'Acme Robotics Ltd.'" />
+    </Frame>
   </Step>
   <Step title="Choose service">
-    Search for the closest service, such as "set up a company" or "NDA". If nothing fits, choose "Something else" and describe it in a few words.
+    Under **1 Matter type**, pick the closest service card, such as "Set up a company" or "NDA". If nothing fits, choose "Something else" and describe it in a few words.
+
+    {/* screenshot: intake-select-service | Matter step "Choose service" showing the "1 Matter type" two-column card grid with "NDA" selected and the service guide open (Typical situations, Usually needed and Deliverables); client "Acme Robotics Ltd." | role=client | url=/orbid/intake/new */}
+    <Frame caption="Choose a matter type card and review typical deliverables">
+      <img src="/images/screenshots/en/intake-select-service.png" alt="Orbid AI: Matter step 'Choose service' showing the '1 Matter type' two-column card grid with 'NDA' selected and the service guide open (Typical situations, Usually needed and Deliverables); client 'Acme Robotics Ltd.'" />
+    </Frame>
   </Step>
-  {/* screenshot: intake-select-service | Matter step "Select a service" with the search box filled with "NDA", one result selected and the "What this usually involves" panel open; demo client "Demo GmbH" | role=client | url=/orbid/intake/new */}
   <Step title="Describe needs">
     Orbid asks guided questions one at a time, such as "Question 3 of 8". It is not a free chat, so you only answer what you see. The questions may cover the country or region you come from and go to, and whether you are a company, an individual or an agent acting for someone else. Add your files.
+
+    {/* screenshot: intake-describe-questions | Matter step "Describe needs" showing guided intake questions alongside the structured key points panel on the right; client "Acme Robotics Ltd." | role=client | url=/orbid/intake/ask */}
+    <Frame caption="Answer guided intake questions alongside the live key-points summary">
+      <img src="/images/screenshots/en/intake-describe-questions.png" alt="Orbid AI: Matter step 'Describe needs' showing guided intake questions alongside the structured key points panel on the right; client 'Acme Robotics Ltd.'" />
+    </Frame>
   </Step>
   <Step title="Review details">
-    Read the summary Orbid writes and fix anything that is wrong.
+    Check your contact and company details, fix anything that is wrong and select **Confirm and continue to identity documents**.
+
+    {/* screenshot: intake-review-details | Matter step "Review details" showing "Leave your contact details" (Contact person and Company details for "Acme Robotics Ltd.") with "Confirm and continue to identity documents" below | role=client | url=/orbid/intake/review */}
+    <Frame caption="Verify contact and company details before uploading identity documents">
+      <img src="/images/screenshots/en/intake-review-details.png" alt="Orbid AI: Matter step 'Review details' showing 'Leave your contact details' (Contact person and Company details for 'Acme Robotics Ltd.') with 'Confirm and continue to identity documents' below" />
+    </Frame>
   </Step>
   <Step title="Verify identity">
     Upload your identity documents. See [Upload identity documents](/clients/identity-documents). Then select **Submit and lock**.
+
+    {/* screenshot: intake-verify-upload | Verify step with a checklist of three required items; the first shows an uploaded file "sample-passport.pdf", the others show "Upload file", with "Submit and lock" below; client "Acme Robotics Ltd." | role=client | url=/orbid/intake/new | reuse=true */}
+    <Frame caption="Upload required identity documents on the Verify checklist">
+      <img src="/images/screenshots/en/intake-verify-upload.png" alt="Orbid AI: Verify step with a checklist of three required items; the first shows an uploaded file 'sample-passport.pdf', the others show 'Upload file', with 'Submit and lock' below; client 'Acme Robotics Ltd.'" />
+    </Frame>
   </Step>
   <Step title="View progress">
     After you submit, this step shows where your matter stands. See [Track your matter](/clients/track-your-matter).
+
+    {/* screenshot: client-home-progress | Client home with one matter open and the progress bar on "Lawyer review"; client "Acme Robotics Ltd.", matter "Set up a company in Germany" | role=client | url=/orbid/client | reuse=true */}
+    <Frame caption="Track matter progress across intake, lawyer review, payment and delivery">
+      <img src="/images/screenshots/en/client-home-progress.png" alt="Orbid AI: Client home with one matter open and the progress bar on 'Lawyer review'; client 'Acme Robotics Ltd.', matter 'Set up a company in Germany'" />
+    </Frame>
   </Step>
 </Steps>
 

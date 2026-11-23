@@ -22,19 +22,23 @@ Your workspace shows each matter, its progress, your messages and anything the f
 
 Your home page sorts matters into three groups: **Needs you**, **In progress** and **Delivered**. Matters that need you appear first.
 
-{/* screenshot: client-matter-list-needs-you | Client home list with a group "Needs you" holding one matter marked "Scope to confirm", and a group "In progress" holding one more; demo client "Demo GmbH" | role=client | url=/orbid/client */}
+{/* screenshot: client-matter-list-needs-you | Client home list with a group "Needs you" holding matters marked "Action needed" and "To sign off", and a group "In progress" holding a matter marked "With your lawyer"; client "Acme Robotics Ltd." | role=client | url=/orbid/client */}
+<Frame caption="Matters grouped by Needs you, In progress and Delivered">
+  <img src="/images/screenshots/en/client-matter-list-needs-you.png" alt="Orbid AI: Client home list with a group 'Needs you' holding matters marked 'Action needed' and 'To sign off', and a group 'In progress' holding a matter marked 'With your lawyer'; client 'Acme Robotics Ltd.'" />
+</Frame>
 
 Each matter also carries a small chip that says what is happening now.
 
 | Chip | What it means |
 | --- | --- |
-| Describing | You are still writing your answers. |
-| Scope to confirm | Check and confirm what the work covers. |
-| Waiting for you | A step is waiting for you. |
-| Waiting for a lawyer | The firm is arranging a lawyer. Nothing is needed from you. |
-| Lawyer review | The lawyer is reading your matter. |
-| Delivery to confirm | Your documents have arrived. Confirm that you received them. |
-| Delivered | The matter is finished. |
+| Action needed | A step, confirmation or quote is waiting for you. |
+| To sign off | Your documents have arrived. Confirm that you received them. |
+| XiaoOu is on it | Orbid's AI assistant is organizing your answers or files. |
+| Assigning a lawyer | The firm is arranging a lawyer. Nothing is needed from you. |
+| With your lawyer | Your lawyer is reviewing or working on the matter. |
+| In progress | The matter is underway. |
+| Received | Your submission was received. |
+| Complete | The matter is finished. |
 
 ## How do I write to the firm?
 
@@ -44,6 +48,11 @@ Each matter also carries a small chip that says what is happening now.
   </Step>
   <Step title="Choose who gets your message">
     Under "To", pick XiaoOu (Orbid's AI assistant) or your lawyer. Sending a message does not mean the firm has accepted your matter.
+
+    {/* screenshot: client-message-recipient | Client message composer with the "To" recipient switcher open, showing "your lawyer" and "XiaoOu (AI legal assistant)"; client "Acme Robotics Ltd." | role=client | url=/orbid/client */}
+    <Frame caption="Switch message recipients between your lawyer and XiaoOu">
+      <img src="/images/screenshots/en/client-message-recipient.png" alt="Orbid AI: Client message composer with the 'To' recipient switcher open, showing 'your lawyer' and 'XiaoOu (AI legal assistant)'; client 'Acme Robotics Ltd.'" />
+    </Frame>
   </Step>
   <Step title="Write and send">
     Type your message and send it.
@@ -58,12 +67,17 @@ Orbid's AI is an aid. Ask your lawyer if you are unsure about anything.
 
 The lawyer can ask you to upload some identity documents again. Those items go back to "to upload". Upload new files for them. Your old files stay on record but do not count as passed.
 
+{/* screenshot: client-requested-documents | Client matter showing the yellow "Pending materials" banner listing "Commercial register extract" and "Signed board resolution authorizing the German distribution agreement" with lawyer notes alongside the right-hand files drawer; client "Acme Robotics Ltd." | role=client | url=/orbid/client */}
+<Frame caption="Respond to lawyer requests for updated or additional documents">
+  <img src="/images/screenshots/en/client-requested-documents.png" alt="Orbid AI: Client matter showing the yellow 'Pending materials' banner listing 'Commercial register extract' and 'Signed board resolution authorizing the German distribution agreement' with lawyer notes alongside the right-hand files drawer; client 'Acme Robotics Ltd.'" />
+</Frame>
+
 ## If something goes wrong
 
 | What you see | What to do |
 | --- | --- |
 | You cannot see a matter | Sign in with the account of the company that owns the matter. Your company may limit a matter to certain people. Ask your administrator. |
-| A matter says “Waiting for a lawyer” | Wait. The firm is arranging a lawyer. Nothing is needed from you. |
+| A matter says “Assigning a lawyer” | Wait. The firm is arranging a lawyer. Nothing is needed from you. |
 | The matter was declined | See [Resubmit a declined matter](/clients/resubmit-a-declined-matter). |
 
 ## Related
