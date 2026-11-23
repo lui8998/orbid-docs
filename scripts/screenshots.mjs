@@ -392,7 +392,7 @@ if (mode === "apply") {
         const caption = (CAPTIONS[id] && CAPTIONS[id][lang] ? CAPTIONS[id][lang] : "").replace(/"/g, "'");
         const indent = lines[i].match(/^(\s*)/)[1];
         const expectedOpen = caption ? `${indent}<Frame caption="${caption}">` : `${indent}<Frame>`;
-        const expectedImgLine = `${indent}  <img src="${img}" alt="${alt}" />`;
+        const expectedImgLine = `${indent}  <img src="${img}" alt="${alt}" width="1440" height="900" />`;
         const expectedClose = `${indent}</Frame>`;
         const nextOpen = (lines[i + 1] || "").trim();
         if (

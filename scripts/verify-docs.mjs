@@ -68,14 +68,18 @@ for (const [lang, pre] of Object.entries(LANGS)) {
       if (p && !exists(p)) err(f, `broken link ${href}`);
       if (pre && p && !p.startsWith(pre.replace(/\/$/, ""))) err(f, `link leaves language: ${href}`);
     }
-    for (const m of raw.matchAll(/<Frame(?:\s+caption="([^"]*)")?>\s*\n\s*<img\s+src="(\/images\/[^"]+)"\s+alt="([^"]*)"\s*\/>/g)) {
-      const [, caption = "", src, alt] = m;
+    for (const m of raw.matchAll(/<Frame(?:\s+caption="([^"]*)")?>\s*\n\s*<img\s+src="(\/images\/[^"]+)"\s+alt="([^"]*)"(?:\s+width="(\d+)"\s+height="(\d+)")?\s*\/>/g)) {
+      const [, caption = "", src, alt, w, h] = m;
       if (!fs.existsSync(path.join(ROOT, src.replace(/^\//, "")))) err(f, `missing screenshot ${src}`);
       if (!alt || alt.length < (cjk ? 15 : 25)) err(f, `alt too short on ${src}`);
       if (/\.png\b/i.test(alt)) err(f, `raw png filename in alt on ${src}`);
       if (!/Orbid/i.test(alt)) err(f, `missing "Orbid" entity in alt on ${src}`);
       if (!caption.trim()) err(f, `missing <Frame caption> on ${src}`);
       if (caption.trim() === alt.trim()) err(f, `caption duplicates alt on ${src}`);
+      if (!w || !h) err(f, `missing explicit width/height on ${src}`);
+    }
+    if (/<h1[\s>]/i.test(body)) {
+      err(f, `duplicate <h1> in MDX body (Mintlify renders frontmatter title as <h1>)`);
     }
     // balanced common components
     for (const c of ["Steps", "Step", "CardGroup", "Columns", "AccordionGroup", "Accordion", "Tabs", "Tab", "Frame", "Note", "Tip", "Warning", "Info"]) {

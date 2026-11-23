@@ -1,67 +1,116 @@
-/* Orbid help center — loaded automatically by Mintlify. */
+/* Orbid AI Help Center — loaded automatically by Mintlify. */
 
-/* ---------- Home hero ---------- */
-html:has(.orbid-hero) #header {
-  display: none;
+/* ---------- iOS Safari / Mobile Foundations ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: #ffffff;
+  scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+  scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+html.dark {
+  background-color: #0e0b0b;
+}
+body {
+  background-color: #ffffff;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(139, 30, 30, 0.14);
+}
+html.dark body {
+  background-color: #0e0b0b;
 }
 
-.orbid-hero {
-  margin: 0 0 2.5rem;
-  padding: 2.5rem 2rem;
+/* Safe-area insets for portrait & landscape iPhones (pairs with viewport-fit=cover; no overflow-x clip on html/body) */
+#navbar {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+footer,
+#footer {
+  padding-bottom: max(2rem, calc(env(safe-area-inset-bottom, 0px) + 1.25rem));
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Home hero (single <h1> via Mintlify #page-title) ---------- */
+html:has(.orbid-home-lead) #header {
+  margin: 0 0 1.75rem;
+  padding: 2.25rem 2rem;
   border-radius: 1rem;
-  border: 1px solid rgba(139, 30, 30, 0.12);
+  border: 1px solid rgba(139, 30, 30, 0.14);
   background:
     radial-gradient(120% 140% at 0% 0%, rgba(139, 30, 30, 0.10) 0%, rgba(139, 30, 30, 0) 60%),
     linear-gradient(180deg, rgba(139, 30, 30, 0.04), rgba(139, 30, 30, 0));
 }
-.dark .orbid-hero {
-  border-color: rgba(224, 107, 107, 0.18);
+.dark:has(.orbid-home-lead) #header {
+  border-color: rgba(224, 107, 107, 0.2);
   background:
     radial-gradient(120% 140% at 0% 0%, rgba(224, 107, 107, 0.14) 0%, rgba(224, 107, 107, 0) 60%);
 }
-.orbid-hero-eyebrow {
-  margin: 0 0 0.5rem;
+html:has(.orbid-home-lead) #header nav[aria-label="Breadcrumb"] li {
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #8b1e1e;
 }
-.dark .orbid-hero-eyebrow { color: #e06b6b; }
-.orbid-hero-title {
-  margin: 0 0 0.75rem !important;
-  font-size: clamp(1.75rem, 4vw, 2.5rem) !important;
+.dark:has(.orbid-home-lead) #header nav[aria-label="Breadcrumb"] li {
+  color: #e06b6b;
+}
+html:has(.orbid-home-lead) #header #page-title {
+  margin: 0.25rem 0 0.5rem !important;
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem) !important;
   line-height: 1.15 !important;
   font-weight: 700 !important;
   letter-spacing: -0.02em;
 }
-.orbid-hero-lead {
-  margin: 0 !important;
-  max-width: 42rem;
+.orbid-home-lead {
+  margin: 0 0 1.5rem;
+  max-width: 48rem;
   font-size: 1.0625rem;
   line-height: 1.65;
-  opacity: 0.8;
 }
 
-/* ---------- Readability ---------- */
+/* ---------- Readability & Multi-locale Typography ---------- */
 #content-area {
   line-height: 1.7;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
 }
 #content-area h2 {
   margin-top: 2.5rem;
   letter-spacing: -0.01em;
 }
+#content-area p,
+#content-area li,
+#content-area td,
+#content-area th,
+#content-area figcaption {
+  overflow-wrap: break-word;
+}
+#content-area a,
+#content-area code {
+  overflow-wrap: anywhere;
+}
+html[lang^="de"] #content-area p,
+html[lang^="de"] #content-area li,
+html[lang^="de"] #content-area td,
+html[lang^="de"] #content-area figcaption {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
 
-/* Cards: subtle lift on hover */
+/* Cards: lift on hover only on true pointer devices (no iOS sticky-hover trap) */
 .card {
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px -8px rgba(139, 30, 30, 0.25);
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px -8px rgba(139, 30, 30, 0.25);
+  }
 }
 
-/* Tables: full column width, readable rhythm, scroll only when needed */
+/* Tables: full column width, readable rhythm, smooth touch scroll on narrow screens */
 #content-area table {
   width: 100%;
   max-width: 100%;
@@ -70,7 +119,6 @@ html:has(.orbid-hero) #header {
   border-collapse: collapse;
 }
 #content-area th {
-  white-space: nowrap;
   font-weight: 600;
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
@@ -80,11 +128,23 @@ html:has(.orbid-hero) #header {
   padding-bottom: 0.625rem;
   vertical-align: top;
 }
+#content-area .overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
 @media (max-width: 640px) {
-  #content-area table td { min-width: 120px !important; }
+  #content-area th {
+    white-space: normal;
+  }
+  #content-area table td:first-child {
+    min-width: 108px;
+  }
+  #content-area table td:not(:first-child) {
+    min-width: 0;
+  }
 }
 
-/* Steps: semibold title sits close to its body */
+/* Steps & Frames */
 [data-component-part="step-title"] {
   font-weight: 600 !important;
   margin-bottom: 0 !important;
@@ -92,12 +152,133 @@ html:has(.orbid-hero) #header {
 [data-component-part="step-content"] > :first-child {
   margin-top: 0.25rem;
 }
+#content-area figure img,
+#content-area [data-component-part="frame"] img {
+  height: auto;
+  max-width: 100%;
+}
+#content-area figcaption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
 
-/* ---------- Mobile ---------- */
+/* ---------- WCAG 2.1 AA Footer Link Contrast (Light & Dark) ---------- */
+footer a,
+#footer a {
+  color: #44403c !important;
+}
+.dark footer a,
+.dark #footer a {
+  color: #d6d3d1 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  footer a:hover,
+  #footer a:hover {
+    color: #1c1917 !important;
+  }
+  .dark footer a:hover,
+  .dark #footer a:hover {
+    color: #ffffff !important;
+  }
+}
+
+/* ---------- Mobile & iOS Touch Targets (>= 44x44px HIG) + No Input Auto-Zoom ---------- */
+@media (pointer: coarse), (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: max(1rem, 16px) !important;
+  }
+
+  #search-bar-entry-mobile,
+  #navbar button,
+  header button,
+  button[aria-label="More actions"],
+  button[aria-label="Weitere Aktionen"],
+  button[aria-label="更多操作"],
+  a.anchor-link {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #navbar a.select-none,
+  footer a.select-none,
+  #footer a.select-none {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    display: inline-flex !important;
+    align-items: center;
+  }
+
+  footer a,
+  #footer a {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    display: inline-flex !important;
+    align-items: center;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  footer a.h-fit,
+  #footer a.h-fit {
+    justify-content: center;
+  }
+
+  footer button,
+  #footer button {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  footer > div,
+  #footer > div {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  footer div:has(> button),
+  #footer div:has(> button) {
+    gap: 0.25rem !important;
+    margin-left: auto;
+  }
+
+  footer div:has(> a[href*="mintlify.com"]),
+  #footer div:has(> a[href*="mintlify.com"]) {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+    column-gap: 1rem;
+  }
+
+  [data-component-part="pagination-prev"],
+  [data-component-part="pagination-next"],
+  #pagination a,
+  button[data-component-part="accordion-button"],
+  .accordion button {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  /* Ensure contextual/assistant send buttons meet 44px tap size */
+  button[aria-label*="Send"],
+  button[aria-label*="Senden"],
+  button[aria-label*="傳送"],
+  button[aria-label*="发送"] {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+}
+
 @media (max-width: 640px) {
-  .orbid-hero {
-    padding: 1.75rem 1.25rem;
-    margin-bottom: 1.75rem;
+  html:has(.orbid-home-lead) #header {
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 1.25rem;
   }
   #page-title {
     word-break: break-word;
