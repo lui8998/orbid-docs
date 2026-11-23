@@ -1,6 +1,8 @@
 # Only the reviewed multilingual manual is public documentation.
 # Remaining historical pages are excluded; only the root URLs redirect in docs.json.
 README.md
+AGENTS.md
+CLAUDE.md
 GUIDES_SEO_REWRITE_PLAN.md
 /quickstart.mdx
 /glossary.mdx
