@@ -310,17 +310,17 @@
           "links": [
             {
               "label": "Book Demo",
-              "href": "https://orbid.dev/book"
+              "href": "https://orbidlegal.com/book"
             },
             {
               "label": "Pricing",
-              "href": "https://orbid.dev/pricing"
+              "href": "https://orbidlegal.com/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "Open Orbid AI",
-            "href": "https://orbid.dev"
+            "href": "https://orbidlegal.com"
           }
         },
         "groups": [
@@ -378,7 +378,7 @@
         ],
         "footer": {
           "socials": {
-            "website": "https://orbid.dev"
+            "website": "https://orbidlegal.com"
           },
           "links": [
             {
@@ -386,15 +386,15 @@
               "items": [
                 {
                   "label": "Website",
-                  "href": "https://orbid.dev/"
+                  "href": "https://orbidlegal.com/"
                 },
                 {
                   "label": "Pricing",
-                  "href": "https://orbid.dev/pricing"
+                  "href": "https://orbidlegal.com/pricing"
                 },
                 {
                   "label": "Book a demo",
-                  "href": "https://orbid.dev/book"
+                  "href": "https://orbidlegal.com/book"
                 }
               ]
             },
@@ -421,17 +421,17 @@
           "links": [
             {
               "label": "Demo vereinbaren",
-              "href": "https://orbid.dev/book"
+              "href": "https://orbidlegal.com/book"
             },
             {
               "label": "Preise",
-              "href": "https://orbid.dev/pricing"
+              "href": "https://orbidlegal.com/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "Orbid AI öffnen",
-            "href": "https://orbid.dev"
+            "href": "https://orbidlegal.com"
           }
         },
         "groups": [
@@ -489,7 +489,7 @@
         ],
         "footer": {
           "socials": {
-            "website": "https://orbid.dev"
+            "website": "https://orbidlegal.com"
           },
           "links": [
             {
@@ -497,15 +497,15 @@
               "items": [
                 {
                   "label": "Website",
-                  "href": "https://orbid.dev/"
+                  "href": "https://orbidlegal.com/"
                 },
                 {
                   "label": "Preise",
-                  "href": "https://orbid.dev/pricing"
+                  "href": "https://orbidlegal.com/pricing"
                 },
                 {
                   "label": "Demo vereinbaren",
-                  "href": "https://orbid.dev/book"
+                  "href": "https://orbidlegal.com/book"
                 }
               ]
             },
@@ -532,17 +532,17 @@
           "links": [
             {
               "label": "預約示範",
-              "href": "https://orbid.dev/book"
+              "href": "https://orbidlegal.com/book"
             },
             {
               "label": "價格方案",
-              "href": "https://orbid.dev/pricing"
+              "href": "https://orbidlegal.com/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "開啟 Orbid AI",
-            "href": "https://orbid.dev"
+            "href": "https://orbidlegal.com"
           }
         },
         "groups": [
@@ -600,7 +600,7 @@
         ],
         "footer": {
           "socials": {
-            "website": "https://orbid.dev"
+            "website": "https://orbidlegal.com"
           },
           "links": [
             {
@@ -608,15 +608,15 @@
               "items": [
                 {
                   "label": "官方網站",
-                  "href": "https://orbid.dev/"
+                  "href": "https://orbidlegal.com/"
                 },
                 {
                   "label": "價格方案",
-                  "href": "https://orbid.dev/pricing"
+                  "href": "https://orbidlegal.com/pricing"
                 },
                 {
                   "label": "預約示範",
-                  "href": "https://orbid.dev/book"
+                  "href": "https://orbidlegal.com/book"
                 }
               ]
             },
@@ -643,17 +643,17 @@
           "links": [
             {
               "label": "预约演示",
-              "href": "https://orbid.dev/book"
+              "href": "https://orbidlegal.com/book"
             },
             {
               "label": "价格方案",
-              "href": "https://orbid.dev/pricing"
+              "href": "https://orbidlegal.com/pricing"
             }
           ],
           "primary": {
             "type": "button",
             "label": "打开 Orbid AI",
-            "href": "https://orbid.dev"
+            "href": "https://orbidlegal.com"
           }
         },
         "groups": [
@@ -711,7 +711,7 @@
         ],
         "footer": {
           "socials": {
-            "website": "https://orbid.dev"
+            "website": "https://orbidlegal.com"
           },
           "links": [
             {
@@ -719,15 +719,15 @@
               "items": [
                 {
                   "label": "官方网站",
-                  "href": "https://orbid.dev/"
+                  "href": "https://orbidlegal.com/"
                 },
                 {
                   "label": "价格方案",
-                  "href": "https://orbid.dev/pricing"
+                  "href": "https://orbidlegal.com/pricing"
                 },
                 {
                   "label": "预约演示",
-                  "href": "https://orbid.dev/book"
+                  "href": "https://orbidlegal.com/book"
                 }
               ]
             },
@@ -752,7 +752,7 @@
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg",
-    "href": "https://orbid.dev/"
+    "href": "https://orbidlegal.com/"
   },
   "contextual": {
     "options": [
@@ -767,25 +767,25 @@
   "seo": {
     "indexing": "navigable",
     "organization": {
-      "id": "https://orbid.dev/#organization",
+      "id": "https://orbidlegal.com/#organization",
       "name": "Orbid AI",
-      "url": "https://orbid.dev",
-      "logo": "https://docs.orbid.dev/logo/light.svg",
+      "url": "https://orbidlegal.com",
+      "logo": "https://docs.orbidlegal.com/logo/light.svg",
       "sameAs": [
-        "https://orbid.dev",
-        "https://docs.orbid.dev"
+        "https://orbidlegal.com",
+        "https://docs.orbidlegal.com"
       ]
     },
     "metatags": {
       "og:type": "website",
       "og:locale": "en_US",
       "og:site_name": "Orbid AI Help Center",
-      "og:image": "https://docs.orbid.dev/images/og-image.png",
+      "og:image": "https://docs.orbidlegal.com/images/og-image.png",
       "og:image:width": "1200",
       "og:image:height": "630",
       "og:image:alt": "Orbid AI Help Center — guides for clients and law firms",
       "twitter:card": "summary_large_image",
-      "twitter:image": "https://docs.orbid.dev/images/og-image.png",
+      "twitter:image": "https://docs.orbidlegal.com/images/og-image.png",
       "twitter:image:alt": "Orbid AI Help Center — guides for clients and law firms",
       "format-detection": "telephone=no",
       "theme-color": "#FFFFFF",

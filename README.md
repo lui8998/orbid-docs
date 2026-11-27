@@ -22,4 +22,4 @@ npm run check:links -- --check-anchors
 
 Update English first and synchronize the corresponding translations. Preserve machine identifiers and source references. `docs.json` uses Mintlify's native language navigation; the pinned CLI requires `zh-Hant` and `zh-Hans`, while the documentation directories use `zh-TW` and `zh-CN`. Run `node scripts/sync-product-language-links.mjs` after adding pages.
 
-Remaining historical material is excluded from publication by `.mintignore`. Retired product-specific URLs are not redirected to unrelated legal content. Product prices are maintained at [orbid.dev](https://orbid.dev).
+Remaining historical material is excluded from publication by `.mintignore`. Retired product-specific URLs are not redirected to unrelated legal content. Product prices are maintained at [orbidlegal.com](https://orbidlegal.com).
