@@ -399,7 +399,7 @@ if (mode === "apply") {
         const useWebp = haveAllWebp(id);
         const webp = `/images/screenshots/${lang}/${id}.webp`;
         const rawAlt = m[2].replace(/"/g, "'");
-        const prefix = /Orbid/i.test(rawAlt) ? "" : (lang.startsWith("zh") ? "Orbid AI " : "Orbid AI: ");
+        const prefix = /Orbid/i.test(rawAlt) ? "" : (lang.startsWith("zh") ? "Orbid " : "Orbid: ");
         const alt = `${prefix}${rawAlt}`;
         const caption = (CAPTIONS[id] && CAPTIONS[id][lang] ? CAPTIONS[id][lang] : "").replace(/"/g, "'");
         const indent = lines[i].match(/^(\s*)/)[1];

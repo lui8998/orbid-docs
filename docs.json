@@ -1,8 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "maple",
-  "name": "Orbid AI",
-  "description": "Orbid AI Help Center: guides for clients and law firms on submitting matters, identity checks, quotes, payment, document delivery and team administration.",
+  "name": "Orbid",
+  "description": "Orbid Help Center: guides for clients and law firms on submitting matters, identity checks, quotes, payment, document delivery and team administration.",
   "colors": {
     "primary": "#8B1E1E",
     "light": "#E06B6B",
@@ -319,7 +319,7 @@
           ],
           "primary": {
             "type": "button",
-            "label": "Open Orbid AI",
+            "label": "Open Orbid",
             "href": "https://orbidlegal.com"
           }
         },
@@ -382,7 +382,7 @@
           },
           "links": [
             {
-              "header": "Orbid AI",
+              "header": "Orbid",
               "items": [
                 {
                   "label": "Website",
@@ -430,7 +430,7 @@
           ],
           "primary": {
             "type": "button",
-            "label": "Orbid AI öffnen",
+            "label": "Orbid öffnen",
             "href": "https://orbidlegal.com"
           }
         },
@@ -493,7 +493,7 @@
           },
           "links": [
             {
-              "header": "Orbid AI",
+              "header": "Orbid",
               "items": [
                 {
                   "label": "Website",
@@ -541,7 +541,7 @@
           ],
           "primary": {
             "type": "button",
-            "label": "開啟 Orbid AI",
+            "label": "開啟 Orbid",
             "href": "https://orbidlegal.com"
           }
         },
@@ -604,7 +604,7 @@
           },
           "links": [
             {
-              "header": "Orbid AI",
+              "header": "Orbid",
               "items": [
                 {
                   "label": "官方網站",
@@ -652,7 +652,7 @@
           ],
           "primary": {
             "type": "button",
-            "label": "打开 Orbid AI",
+            "label": "打开 Orbid",
             "href": "https://orbidlegal.com"
           }
         },
@@ -715,7 +715,7 @@
           },
           "links": [
             {
-              "header": "Orbid AI",
+              "header": "Orbid",
               "items": [
                 {
                   "label": "官方网站",
@@ -768,7 +768,7 @@
     "indexing": "navigable",
     "organization": {
       "id": "https://orbidlegal.com/#organization",
-      "name": "Orbid AI",
+      "name": "Orbid",
       "url": "https://orbidlegal.com",
       "logo": "https://docs.orbidlegal.com/logo/light.svg",
       "sameAs": [
@@ -779,41 +779,41 @@
     "metatags": {
       "og:type": "website",
       "og:locale": "en_US",
-      "og:site_name": "Orbid AI Help Center",
+      "og:site_name": "Orbid Help Center",
       "og:image": "https://docs.orbidlegal.com/images/og-image.png",
       "og:image:width": "1200",
       "og:image:height": "630",
-      "og:image:alt": "Orbid AI Help Center — guides for clients and law firms",
+      "og:image:alt": "Orbid Help Center — guides for clients and law firms",
       "twitter:card": "summary_large_image",
       "twitter:image": "https://docs.orbidlegal.com/images/og-image.png",
-      "twitter:image:alt": "Orbid AI Help Center — guides for clients and law firms",
+      "twitter:image:alt": "Orbid Help Center — guides for clients and law firms",
       "format-detection": "telephone=no",
       "theme-color": "#FFFFFF",
-      "apple-mobile-web-app-title": "Orbid AI Docs"
+      "apple-mobile-web-app-title": "Orbid Docs"
     },
     "paths": [
       {
         "path": "de",
         "metatags": {
           "og:locale": "de_DE",
-          "og:image:alt": "Orbid AI Hilfe-Center — Anleitungen für Mandantinnen, Mandanten und Kanzleien",
-          "twitter:image:alt": "Orbid AI Hilfe-Center — Anleitungen für Mandantinnen, Mandanten und Kanzleien"
+          "og:image:alt": "Orbid Hilfe-Center — Anleitungen für Mandantinnen, Mandanten und Kanzleien",
+          "twitter:image:alt": "Orbid Hilfe-Center — Anleitungen für Mandantinnen, Mandanten und Kanzleien"
         }
       },
       {
         "path": "zh-TW",
         "metatags": {
           "og:locale": "zh_TW",
-          "og:image:alt": "Orbid AI 說明中心 — 客戶與律師事務所操作指南",
-          "twitter:image:alt": "Orbid AI 說明中心 — 客戶與律師事務所操作指南"
+          "og:image:alt": "Orbid 說明中心 — 客戶與律師事務所操作指南",
+          "twitter:image:alt": "Orbid 說明中心 — 客戶與律師事務所操作指南"
         }
       },
       {
         "path": "zh-CN",
         "metatags": {
           "og:locale": "zh_CN",
-          "og:image:alt": "Orbid AI 帮助中心 — 客户与律所操作指南",
-          "twitter:image:alt": "Orbid AI 帮助中心 — 客户与律所操作指南"
+          "og:image:alt": "Orbid 帮助中心 — 客户与律所操作指南",
+          "twitter:image:alt": "Orbid 帮助中心 — 客户与律所操作指南"
         }
       }
     ]

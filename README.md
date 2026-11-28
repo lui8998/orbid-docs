@@ -1,4 +1,4 @@
-# Orbid AI product documentation
+# Orbid product documentation
 
 Orbid documentation for client intake, legal matters, counsel review, and delivery. English is the content baseline; the same pages are maintained in German, Traditional Chinese, and Simplified Chinese.
 
