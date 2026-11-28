@@ -309,18 +309,22 @@
         "navbar": {
           "links": [
             {
-              "label": "Book Demo",
-              "href": "https://orbidlegal.com/book"
-            },
-            {
               "label": "Pricing",
               "href": "https://orbidlegal.com/pricing"
+            },
+            {
+              "label": "Client login",
+              "href": "https://app.orbid.dev/login"
+            },
+            {
+              "label": "Lawyer login",
+              "href": "https://app.orbid.dev/c/login"
             }
           ],
           "primary": {
             "type": "button",
-            "label": "Open Orbid",
-            "href": "https://orbidlegal.com"
+            "label": "Get a quote",
+            "href": "https://orbidlegal.com/quote"
           }
         },
         "groups": [
@@ -378,7 +382,7 @@
         ],
         "footer": {
           "socials": {
-            "website": "https://orbidlegal.com"
+            "website": "https://orbidlegal.com/"
           },
           "links": [
             {
@@ -393,8 +397,16 @@
                   "href": "https://orbidlegal.com/pricing"
                 },
                 {
-                  "label": "Book a demo",
-                  "href": "https://orbidlegal.com/book"
+                  "label": "Get a quote",
+                  "href": "https://orbidlegal.com/quote"
+                },
+                {
+                  "label": "Client login",
+                  "href": "https://app.orbid.dev/login"
+                },
+                {
+                  "label": "Lawyer login",
+                  "href": "https://app.orbid.dev/c/login"
                 }
               ]
             },
@@ -420,18 +432,22 @@
         "navbar": {
           "links": [
             {
-              "label": "Demo vereinbaren",
-              "href": "https://orbidlegal.com/book"
+              "label": "Preise",
+              "href": "https://orbidlegal.com/de/pricing"
             },
             {
-              "label": "Preise",
-              "href": "https://orbidlegal.com/pricing"
+              "label": "Mandanten-Login",
+              "href": "https://app.orbid.dev/login"
+            },
+            {
+              "label": "Anwalts-Login",
+              "href": "https://app.orbid.dev/c/login"
             }
           ],
           "primary": {
             "type": "button",
-            "label": "Orbid öffnen",
-            "href": "https://orbidlegal.com"
+            "label": "Angebot anfragen",
+            "href": "https://orbidlegal.com/de/quote"
           }
         },
         "groups": [
@@ -489,7 +505,7 @@
         ],
         "footer": {
           "socials": {
-            "website": "https://orbidlegal.com"
+            "website": "https://orbidlegal.com/de"
           },
           "links": [
             {
@@ -497,15 +513,23 @@
               "items": [
                 {
                   "label": "Website",
-                  "href": "https://orbidlegal.com/"
+                  "href": "https://orbidlegal.com/de"
                 },
                 {
                   "label": "Preise",
-                  "href": "https://orbidlegal.com/pricing"
+                  "href": "https://orbidlegal.com/de/pricing"
                 },
                 {
-                  "label": "Demo vereinbaren",
-                  "href": "https://orbidlegal.com/book"
+                  "label": "Angebot anfragen",
+                  "href": "https://orbidlegal.com/de/quote"
+                },
+                {
+                  "label": "Mandanten-Login",
+                  "href": "https://app.orbid.dev/login"
+                },
+                {
+                  "label": "Anwalts-Login",
+                  "href": "https://app.orbid.dev/c/login"
                 }
               ]
             },
@@ -531,18 +555,22 @@
         "navbar": {
           "links": [
             {
-              "label": "預約示範",
-              "href": "https://orbidlegal.com/book"
+              "label": "價格方案",
+              "href": "https://orbidlegal.com/zh-HK/pricing"
             },
             {
-              "label": "價格方案",
-              "href": "https://orbidlegal.com/pricing"
+              "label": "客戶登入",
+              "href": "https://app.orbid.dev/login"
+            },
+            {
+              "label": "律師登入",
+              "href": "https://app.orbid.dev/c/login"
             }
           ],
           "primary": {
             "type": "button",
-            "label": "開啟 Orbid",
-            "href": "https://orbidlegal.com"
+            "label": "索取報價",
+            "href": "https://orbidlegal.com/zh-HK/quote"
           }
         },
         "groups": [
@@ -600,7 +628,7 @@
         ],
         "footer": {
           "socials": {
-            "website": "https://orbidlegal.com"
+            "website": "https://orbidlegal.com/zh-HK"
           },
           "links": [
             {
@@ -608,15 +636,23 @@
               "items": [
                 {
                   "label": "官方網站",
-                  "href": "https://orbidlegal.com/"
+                  "href": "https://orbidlegal.com/zh-HK"
                 },
                 {
                   "label": "價格方案",
-                  "href": "https://orbidlegal.com/pricing"
+                  "href": "https://orbidlegal.com/zh-HK/pricing"
                 },
                 {
-                  "label": "預約示範",
-                  "href": "https://orbidlegal.com/book"
+                  "label": "索取報價",
+                  "href": "https://orbidlegal.com/zh-HK/quote"
+                },
+                {
+                  "label": "客戶登入",
+                  "href": "https://app.orbid.dev/login"
+                },
+                {
+                  "label": "律師登入",
+                  "href": "https://app.orbid.dev/c/login"
                 }
               ]
             },
@@ -642,18 +678,22 @@
         "navbar": {
           "links": [
             {
-              "label": "预约演示",
-              "href": "https://orbidlegal.com/book"
+              "label": "价格方案",
+              "href": "https://orbidlegal.com/zh/pricing"
             },
             {
-              "label": "价格方案",
-              "href": "https://orbidlegal.com/pricing"
+              "label": "客户登录",
+              "href": "https://app.orbid.dev/login"
+            },
+            {
+              "label": "律师登录",
+              "href": "https://app.orbid.dev/c/login"
             }
           ],
           "primary": {
             "type": "button",
-            "label": "打开 Orbid",
-            "href": "https://orbidlegal.com"
+            "label": "获取报价",
+            "href": "https://orbidlegal.com/zh/quote"
           }
         },
         "groups": [
@@ -711,7 +751,7 @@
         ],
         "footer": {
           "socials": {
-            "website": "https://orbidlegal.com"
+            "website": "https://orbidlegal.com/zh"
           },
           "links": [
             {
@@ -719,15 +759,23 @@
               "items": [
                 {
                   "label": "官方网站",
-                  "href": "https://orbidlegal.com/"
+                  "href": "https://orbidlegal.com/zh"
                 },
                 {
                   "label": "价格方案",
-                  "href": "https://orbidlegal.com/pricing"
+                  "href": "https://orbidlegal.com/zh/pricing"
                 },
                 {
-                  "label": "预约演示",
-                  "href": "https://orbidlegal.com/book"
+                  "label": "获取报价",
+                  "href": "https://orbidlegal.com/zh/quote"
+                },
+                {
+                  "label": "客户登录",
+                  "href": "https://app.orbid.dev/login"
+                },
+                {
+                  "label": "律师登录",
+                  "href": "https://app.orbid.dev/c/login"
                 }
               ]
             },
@@ -774,7 +822,8 @@
       "sameAs": [
         "https://orbidlegal.com",
         "https://docs.orbidlegal.com"
-      ]
+      ],
+      "legalName": "Galaxias Inc."
     },
     "metatags": {
       "og:type": "website",
@@ -823,7 +872,7 @@
   },
   "integrations": {
     "ga4": {
-      "measurementId": "G-YK5SB959CT"
+      "measurementId": "G-HVM5E19GST"
     }
   },
   "fonts": {

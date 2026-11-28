@@ -4,12 +4,12 @@ Orbid documentation for client intake, legal matters, counsel review, and delive
 
 ## Documentation
 
-- [English](product/index.mdx)
-- [Deutsch](de/product/index.mdx)
-- [繁體中文](zh-TW/product/index.mdx)
-- [简体中文](zh-CN/product/index.mdx)
+- [English](index.mdx)
+- [Deutsch](de/index.mdx)
+- [繁體中文](zh-TW/index.mdx)
+- [简体中文](zh-CN/index.mdx)
 
-The manual covers intake, identity materials, engagement review, quotes and payment, client and counsel workspaces, files, settings, and the availability of knowledge and memory. Source evidence and unresolved questions are recorded in each language. Code evidence does not itself establish production availability.
+The manual covers intake, identity documents, review, quotes and payment, client and lawyer workspaces, document delivery, and team administration.
 
 ## Development
 
@@ -20,6 +20,6 @@ npm run validate:docs
 npm run check:links -- --check-anchors
 ```
 
-Update English first and synchronize the corresponding translations. Preserve machine identifiers and source references. `docs.json` uses Mintlify's native language navigation; the pinned CLI requires `zh-Hant` and `zh-Hans`, while the documentation directories use `zh-TW` and `zh-CN`. Run `node scripts/sync-product-language-links.mjs` after adding pages.
+Update English first and synchronize the corresponding translations. In `docs.json`, Mintlify's `zh-Hant` and `zh-Hans` language entries point to the `zh-TW` and `zh-CN` directories. Update navigation in all four languages when adding pages.
 
-Remaining historical material is excluded from publication by `.mintignore`. Retired product-specific URLs are not redirected to unrelated legal content. Product prices are maintained at [orbidlegal.com](https://orbidlegal.com).
+The `.mintignore` file excludes historical material from publication. The website maintains the [price list](https://orbidlegal.com/pricing).

@@ -34,7 +34,7 @@
 
 | 問題 | 原因 | 修正 |
 | --- | --- | --- |
-| 導覽列 `ProductBook DemoPricing` 黏在一起（截圖 1） | 3 個連結加 CTA，中等寬度時 Mintlify 會把間距擠掉；而且「Product」和 logo 都連到 orbid.dev，重複了 | 刪掉 `Product`（logo 已經連過去），只保留 `Pricing` + `Book Demo`，CTA 用 `Open Orbid AI` 指向 app 網址（目前 `https://orbid.dev` 是行銷站，不是 app） |
+| 當時的桌面導覽在中等寬度時容易擠在一起 | 移除與標誌重複的網站連結，並分開官網與應用程式的入口 |
 | 頁尾「本頁語言版本：English · Deutsch…」（截圖 2） | 手寫的 `equivalents` 區塊，與 Mintlify 內建的語言切換重複，在上下頁導覽上方顯得突兀 | 全部刪除；hreflang 交給 Mintlify 處理 |
 | 手機版標題、表格沒有左對齊或被裁切（截圖 3） | 每頁 frontmatter 後都有兩個空行，接著直接是一段無標題的長段落；總覽表格第三欄「佐證狀態」字很長，在窄螢幕會溢出；`title` 與 Copy page 按鈕在窄螢幕會擠在一起 | 表格精簡為 2 欄（模組｜能做什麼）；導言段落用 `<Info>`/一句話摘要；標題縮短（≤ 12 個中文字） |
 | 沒有用 Mintlify 元件 | 全站都是純 Markdown | 步驟用 `<Steps>`，注意事項用 `<Warning>`/`<Note>`，首頁用 `<CardGroup>`，FAQ 用 `<AccordionGroup>` |
