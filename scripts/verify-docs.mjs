@@ -3,9 +3,11 @@
 //   node scripts/verify-docs.mjs
 import fs from "node:fs";
 import path from "node:path";
-import { pages } from "./screenshots.mjs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = fileURLToPath(new URL("../", import.meta.url));
+const SITE = "https://docs.orbidlegal.com";
 const LANGS = { en: "", de: "de/", "zh-TW": "zh-TW/", "zh-CN": "zh-CN/" };
 const MAX_WEBP_BYTES = 1_500_000; // strict 1.5 MB ceiling for animated WebP loops
 const errors = [];
@@ -42,21 +44,113 @@ const MAINLAND_IN_TW = /信息|默认|登录|账号|帐号|软件|视频|质量|
 const TRAD_IN_CN = /[這個們時與為發說還麼後裡應會將點]/;
 
 const docs = JSON.parse(fs.readFileSync(path.join(ROOT, "docs.json"), "utf8"));
-const exists = (p) => fs.existsSync(path.join(ROOT, p + ".mdx")) || fs.existsSync(path.join(ROOT, p, "index.mdx"));
+const gitFiles = (...args) => execFileSync("git", ["ls-files", "-z", ...args], { cwd: ROOT, encoding: "utf8" })
+  .split("\0").filter(Boolean);
+const ignored = new Set(gitFiles("--cached", "--others", "--ignored", "--exclude-from=.mintignore"));
+const pageFiles = gitFiles("--cached", "--others", "--exclude-standard", "--", "*.md", "*.mdx")
+  .filter((file) => !ignored.has(file) && fs.existsSync(path.join(ROOT, file)));
+const slug = (file) => file.replace(/\.mdx?$/, "");
+const route = (p) => `/${p}`.replace(/\/index$/, "") || "/";
+const localeFor = (file) => Object.entries(LANGS).find(([, prefix]) => prefix && file.startsWith(prefix))?.[0] ?? "en";
+const published = new Map(pageFiles.map((file) => [route(slug(file)), file]));
+const redirects = new Map((docs.redirects ?? []).map(({ source, destination }) => [source, destination]));
 
-// 1. navigation ↔ files
-const navPages = new Set();
-for (const l of docs.navigation.languages) for (const g of l.groups) for (const p of g.pages) {
-  navPages.add(p);
-  if (!exists(p)) errors.push(`docs.json: nav page missing file: ${p}`);
+function withoutExamples(source) {
+  return source.replace(/\{\/\*[\s\S]*?\*\/\}|<!--[^]*?-->/g, "")
+    .replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*$/gm, "");
 }
 
-const enPages = pages("").map((f) => path.relative(ROOT, f));
+const pageAnchors = new Map();
+function anchorsFor(file) {
+  if (!pageAnchors.has(file)) {
+    const source = withoutExamples(fs.readFileSync(path.join(ROOT, file), "utf8"));
+    const ids = new Set(["page-title"]);
+    for (const [, , id] of source.matchAll(/<[^>]+\s+id\s*=\s*(["'])(.*?)\1[^>]*>/g)) ids.add(id);
+    for (const [, heading] of source.matchAll(/^ {0,3}#{1,6}\s+(.+?)(?:\s+#+)?$/gm)) {
+      const base = heading.trim().toLowerCase()
+        .replace(/[`*?,;:!"'()[\]{}]/g, "")
+        .replace(/\s+/g, "-");
+      let id = base;
+      for (let n = 2; ids.has(id); n++) id = `${base}-${n}`;
+      ids.add(id);
+    }
+    pageAnchors.set(file, ids);
+  }
+  return pageAnchors.get(file);
+}
+
+function checkLink(f, href, { current = "/", locale, asset = false } = {}) {
+  const visited = new Set();
+  try {
+    let target = new URL(href, SITE + current);
+    while (target.origin === SITE) {
+      const pathname = path.posix.normalize(decodeURIComponent(target.pathname)).replace(/\/$/, "") || "/";
+      if (asset || pathname.startsWith("/images/")) {
+        const rel = pathname.slice(1);
+        if (ignored.has(rel) || !fs.statSync(path.join(ROOT, rel), { throwIfNoEntry: false })?.isFile()) {
+          err(f, `missing or excluded asset ${href}`);
+        }
+        return;
+      }
+      const destination = redirects.get(pathname);
+      if (destination) {
+        if (visited.has(pathname)) { err(f, `circular redirect ${href}`); return; }
+        visited.add(pathname);
+        const hash = target.hash;
+        target = new URL(destination, target);
+        if (!destination.includes("#")) target.hash = hash;
+        continue;
+      }
+      const file = published.get(pathname.replace(/\.md$/, ""));
+      if (!file) { err(f, `broken link ${href} (page missing or excluded)`); return; }
+      if (locale && localeFor(file) !== locale) err(f, `link leaves language: ${href}`);
+      if (target.hash && !anchorsFor(file).has(decodeURIComponent(target.hash.slice(1)))) err(f, `broken anchor ${href}`);
+      return;
+    }
+  } catch (error) {
+    if (!(error instanceof URIError || error instanceof TypeError)) throw error;
+    err(f, `invalid URL ${href}`);
+  }
+}
+
+// 1. navigation ↔ files
+const config = path.join(ROOT, "docs.json");
+const navPages = new Set();
+for (const lang of docs.navigation.languages) {
+  for (const group of lang.groups) for (const p of group.pages) {
+    if (navPages.has(route(p))) err(config, `duplicate navigation page ${p}`);
+    navPages.add(route(p));
+    if (!published.has(route(p))) err(config, `nav page missing or excluded: ${p}`);
+  }
+  const links = [
+    lang.navbar?.primary,
+    ...(lang.navbar?.links ?? []),
+    ...(lang.footer?.links?.flatMap((column) => column.items) ?? []),
+  ];
+  for (const link of links) if (link?.href) checkLink(config, link.href);
+}
+for (const { source } of docs.redirects ?? []) {
+  // Parameterized redirects are validated by Mintlify.
+  if (!/[:*]/.test(source)) checkLink(config, source);
+}
+if (docs.logo?.href) checkLink(config, docs.logo.href);
+const logos = typeof docs.logo === "string" ? [docs.logo] : [docs.logo?.light, docs.logo?.dark];
+for (const asset of [docs.favicon, ...logos]) {
+  if (asset) checkLink(config, asset, { asset: true });
+}
+
+const enPages = pageFiles.filter((file) => localeFor(file) === "en");
+for (const file of pageFiles) {
+  if (!navPages.has(route(slug(file)))) err(path.join(ROOT, file), "not in navigation");
+  const prefix = LANGS[localeFor(file)];
+  if (prefix && !published.has(route(slug(file.slice(prefix.length))))) err(path.join(ROOT, file), "missing English counterpart");
+}
 for (const [lang, pre] of Object.entries(LANGS)) {
   for (const rel of enPages) {
-    const f = path.join(ROOT, pre, rel);
-    if (!fs.existsSync(f)) { err(f, "missing translation"); continue; }
-    if (!navPages.has((pre + rel).replace(/\.mdx$/, ""))) err(f, "not in navigation");
+    const current = route(pre + slug(rel));
+    const file = published.get(current);
+    const f = path.join(ROOT, file ?? pre + rel);
+    if (!file) { err(f, "missing or excluded translation"); continue; }
     const raw = fs.readFileSync(f, "utf8");
     const fm = raw.match(/^---\n([\s\S]*?)\n---/);
     if (!fm) { err(f, "no frontmatter"); continue; }
@@ -82,12 +176,16 @@ for (const [lang, pre] of Object.entries(LANGS)) {
         if (en >= 4) { err(f, `untranslated? "${line.trim().slice(0, 70)}"`); break; }
       }
     }
-    // internal links and image src existence
-    for (const [, href] of raw.matchAll(/(?:\]\(|href=")(\/[^)"#\s]*)/g)) {
-      const p = href.replace(/^\//, "").replace(/\/$/, "");
-      if (p.startsWith("images/")) { if (!fs.existsSync(path.join(ROOT, p))) err(f, `missing image ${href}`); continue; }
-      if (p && !exists(p)) err(f, `broken link ${href}`);
-      if (pre && p && !p.startsWith(pre.replace(/\/$/, ""))) err(f, `link leaves language: ${href}`);
+    // Check Markdown destinations and literal MDX href/src values outside examples.
+    const base = slug(file).endsWith("/index") ? `${current}/` : current;
+    const content = withoutExamples(body).replace(/`[^`\n]*`/g, "");
+    for (const [, image, href] of content.matchAll(/(!?)\[[^\]\n]*\]\(\s*<?([^\s)>]+)>?/g)) {
+      checkLink(f, href, { current: base, locale: lang, asset: image === "!" });
+    }
+    for (const [tag] of content.matchAll(/<[A-Za-z][^>]*>/g)) {
+      for (const [, attr, , href] of tag.matchAll(/\s(href|src)\s*=\s*(["'])(.*?)\2/g)) {
+        checkLink(f, href, { current: base, locale: lang, asset: attr === "src" });
+      }
     }
     for (const fmMatch of raw.matchAll(/<Frame(?:\s+caption="([^"]*)")?>([\s\S]*?)<\/Frame>/g)) {
       const [, caption = "", inner] = fmMatch;
@@ -111,9 +209,9 @@ for (const [lang, pre] of Object.entries(LANGS)) {
       }
       for (const { src, alt, width, height } of imgs) {
         if (!src.startsWith("/images/")) { err(f, `invalid img src "${src}"`); continue; }
-        const abs = path.join(ROOT, src.replace(/^\//, ""));
-        if (!fs.existsSync(abs)) err(f, `missing screenshot ${src}`);
-        else if (src.endsWith(".webp")) {
+        const relative = src.slice(1);
+        const abs = path.join(ROOT, relative);
+        if (src.endsWith(".webp") && !ignored.has(relative) && fs.existsSync(abs)) {
           const wErr = validateAnimatedWebp(abs);
           if (wErr) err(f, `invalid animated WebP ${src}: ${wErr}`);
         }
@@ -156,13 +254,14 @@ for (const lang of Object.keys(LANGS)) {
   const dir = path.join(ROOT, "images/screenshots", lang);
   if (!fs.existsSync(dir)) continue;
   for (const name of fs.readdirSync(dir).sort()) {
-    if (!name.endsWith(".webp")) continue;
-    webpCount++;
     const abs = path.join(dir, name);
+    if (!name.endsWith(".webp") || ignored.has(path.relative(ROOT, abs))) continue;
+    webpCount++;
     const id = name.replace(/\.webp$/, "");
     if (!webpById.has(id)) webpById.set(id, new Set());
     webpById.get(id).add(lang);
-    if (!fs.existsSync(abs.replace(/\.webp$/, ".png"))) {
+    const fallback = abs.replace(/\.webp$/, ".png");
+    if (ignored.has(path.relative(ROOT, fallback)) || !fs.existsSync(fallback)) {
       err(abs, "missing companion static .png fallback");
     }
     const wErr = validateAnimatedWebp(abs);
