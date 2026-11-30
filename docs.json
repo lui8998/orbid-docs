@@ -374,6 +374,7 @@
           {
             "group": "Help",
             "pages": [
+              "help/sign-in-code",
               "help/faq",
               "help/glossary"
             ],
@@ -497,6 +498,7 @@
           {
             "group": "Hilfe",
             "pages": [
+              "de/help/sign-in-code",
               "de/help/faq",
               "de/help/glossary"
             ],
@@ -620,6 +622,7 @@
           {
             "group": "說明",
             "pages": [
+              "zh-TW/help/sign-in-code",
               "zh-TW/help/faq",
               "zh-TW/help/glossary"
             ],
@@ -743,6 +746,7 @@
           {
             "group": "帮助",
             "pages": [
+              "zh-CN/help/sign-in-code",
               "zh-CN/help/faq",
               "zh-CN/help/glossary"
             ],
