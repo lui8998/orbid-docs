@@ -26,5 +26,5 @@ The `.mintignore` file excludes historical material from publication. The websit
 
 ## Indexing and locale codes
 
-- Pages under `admin/`, `clients/` and `law-firms/`, and `help/sign-in-code`, carry `noindex: true` in every language. They are task documentation for signed-in users and should not compete with orbidlegal.com in search. `help/faq` and `help/glossary` stay indexable. Add the flag to any new page in those sections.
+- Pages under `admin/`, `clients/` and `law-firms/`, and `help/sign-in-code`, carry `noindex: true` in every language. They are task documentation for signed-in users and should not compete with orbidlegal.com in search. Exceptions that stay indexable in every language: `clients/quotes-and-payment`, `clients/submit-a-matter`, `clients/identity-documents` (buyer-decision guides), plus `help/faq` and `help/glossary`. Add the flag to any other new page in those sections.
 - The `zh-CN` and `zh-TW` directories are the content folders for Mintlify's `zh-Hans` and `zh-Hant` language entries in `docs.json`, and Mintlify derives hreflang from those entries. The marketing site uses `zh` and `zh-HK`. Mintlify has no Hong Kong variant, so the codes cannot be made identical. Keep Traditional Chinese on `zh-Hant`, written in Taiwan terminology, and do not cross-link docs and marketing hreflang sets.
