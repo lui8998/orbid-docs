@@ -820,12 +820,15 @@
     "indexing": "navigable",
     "organization": {
       "id": "https://orbidlegal.com/#organization",
-      "name": "Orbid",
+      "name": "Orbid Legal",
       "url": "https://orbidlegal.com",
       "logo": "https://docs.orbidlegal.com/logo/light.svg",
       "sameAs": [
         "https://orbidlegal.com",
-        "https://docs.orbidlegal.com"
+        "https://docs.orbidlegal.com",
+        "https://github.com/orbidlegal",
+        "https://www.npmjs.com/org/orbidlegal",
+        "https://www.linkedin.com/company/135188025/"
       ],
       "legalName": "Galaxias Inc."
     },
