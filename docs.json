@@ -812,7 +812,8 @@
       "view",
       "chatgpt",
       "claude",
-      "perplexity"
+      "perplexity",
+      "mcp"
     ],
     "display": "toc"
   },
